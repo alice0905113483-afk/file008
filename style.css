@@ -59,3 +59,18 @@ body.gl #scene{display:none}
 #load{position:fixed;left:12px;bottom:10px;font-size:13px;color:#c9b99a;z-index:6}
 body.inv #app{display:none}body.inv #gl{z-index:3;cursor:pointer}body.inv #bInv{background:#7a1c1c}
 .paper{background-color:#d9c9a3ee}
+
+/* v5 生成場景圖與手位置修正 */
+.bg0{background:#0b0907 url(assets/backgrounds/bg0.jpg) center/cover}
+.bg1{background:#0b0907 url(assets/backgrounds/bg1.jpg) center/cover}
+.bg2{background:#0b0907 url(assets/backgrounds/bg2.jpg) center/cover}
+.bg3{background:#0b0907 url(assets/backgrounds/bg3.jpg) center/cover}
+.bg4{background:#0b0907 url(assets/backgrounds/bg4.jpg) center/cover}
+.bg5{background:#0b0907 url(assets/backgrounds/bg5.jpg) center/cover}
+.bg6{background:#0b0907 url(assets/backgrounds/bg6.jpg) center/cover}
+.bg7{background:#0b0907 url(assets/backgrounds/bg7.jpg) center/cover}
+.bg8{background:#0b0907 url(assets/backgrounds/bg8.jpg) center/cover}
+#art{display:none}
+.held{margin:18px 0 130px}
+.held .paper{padding-bottom:22px}
+.hand{bottom:-105px;width:min(300px,70%);transform:translateX(-50%) translateZ(0)}
