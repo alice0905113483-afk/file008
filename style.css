@@ -74,3 +74,15 @@ body.inv #app{display:none}body.inv #gl{z-index:3;cursor:pointer}body.inv #bInv{
 .held{margin:18px 0 130px}
 .held .paper{padding-bottom:22px}
 .hand{bottom:-105px;width:min(300px,70%);transform:translateX(-50%) translateZ(0)}
+
+/* 雙人合作介面 */
+.coop-panel{max-width:760px;margin:22px auto;padding:20px;border:1px solid #8d7657;background:#17130fe8;border-radius:12px}
+.coop-panel h2{margin:0 0 8px;color:#e8c98f}
+.coop-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.coop-row input{flex:1;min-width:150px;padding:12px;background:#0c0b09;color:#f4e8d4;border:1px solid #8d7657;border-radius:6px;font:inherit}
+.coop-row button,.coop-panel button{padding:10px 16px;background:#745637;color:#fff0d6;border:1px solid #c4a474;border-radius:6px;font:inherit;cursor:pointer}
+#connectMsg{color:#e8c98f;margin:10px 0 0;min-height:1.5em}
+#roomCodeDisplay{font-size:28px;letter-spacing:5px;color:#f2d7a3;font-weight:bold}
+.mp-clue{margin:18px 0;padding:16px;border-left:4px solid #c9a76e;background:#2a2118;color:#f0dfc2}
+.mp-clue p{margin:6px 0 0}
+.mp-wait{color:#e5c58d}
