@@ -1,43 +1,112 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>畢業倒數：消失的畢業影片</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d16"><title>午夜檔案：第十三個座位</title>
 <style>
-:root{--bg:#0b1020;--p:#17233a;--line:#34435d;--ink:#edf2fa;--muted:#9eacc2;--gold:#e6bd72;--blue:#8bc5e8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#263653,#0b1020 60%);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}.wrap{max-width:980px;margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.gold{color:var(--gold)}.muted,.small{color:var(--muted)}.small{font-size:13px}.hero{text-align:center;padding:44px 0 25px}.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin:12px}.eyebrow{color:var(--gold);letter-spacing:.25em;font-size:12px}.panel{background:linear-gradient(145deg,#18243a,#111a2c);border:1px solid var(--line);border-radius:16px;padding:22px;margin:15px 0;box-shadow:0 16px 45px #0003}.grid,.clues{display:grid;grid-template-columns:1fr 1fr;gap:13px}.role,.clue{border:1px solid var(--line);border-radius:11px;padding:15px;background:#101a2d}.role h3,.clue b{color:var(--gold)}button,input{font:inherit}button{cursor:pointer;border:1px solid #64748b;background:#263650;color:var(--ink);padding:10px 15px;border-radius:9px}button:hover{border-color:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#8b6332;border-color:#c99c57}.field{padding:10px;background:#0d1526;color:var(--ink);border:1px solid var(--line);border-radius:9px;min-width:0;width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.status{background:#1c2b42;color:var(--blue);padding:6px 11px;border-radius:99px;font-size:12px}.progress{height:6px;background:#26344b;border-radius:8px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;background:var(--gold);width:0}.doc{background:#e8e1d1;color:#252a32;padding:20px;border-radius:8px;white-space:pre-line;font-family:Georgia,"Noto Serif TC",serif;line-height:1.9}.dochead{font:700 11px system-ui;letter-spacing:.15em;color:#786b5b;border-bottom:1px solid #b8ae9e;padding-bottom:8px;margin-bottom:12px}.choice{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;background:#17243a;border:1px solid var(--line);border-radius:10px}.choice strong{display:block;color:var(--gold)}.choice small{color:var(--muted)}.choice.selected{border-color:var(--gold);background:#302a20}.footer{text-align:center;color:#65748b;font-size:12px;margin-top:30px}@media(max-width:650px){.grid,.clues{grid-template-columns:1fr}.panel{padding:16px}}
+:root{--ink:#e9edf2;--muted:#a6b0bf;--gold:#d8b778;--red:#b85c58;--line:#465365;--panel:#111b29}
+*{box-sizing:border-box}body{margin:0;background:#080d15;color:var(--ink);font:16px/1.75 system-ui,"Noto Sans TC",sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#27334566,transparent 55%),linear-gradient(90deg,#05080d 0%,transparent 22%,transparent 78%,#05080d 100%);z-index:-1}
+.wrap{max-width:1020px;margin:auto;padding:20px 16px 60px}.top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px;letter-spacing:.12em}.gold{color:var(--gold)}.muted,.small{color:var(--muted)}.small{font-size:13px}
+.hero{text-align:center;padding:35px 0 20px}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--gold)}h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:12px 0}.hero p{max-width:680px;margin:12px auto}
+.panel{background:linear-gradient(145deg,#172334f2,#0d1521f5);border:1px solid #465365;border-radius:12px;padding:22px;margin:15px 0;box-shadow:0 18px 55px #0008}
+.grid,.clues{display:grid;grid-template-columns:1fr 1fr;gap:13px}.role,.clue{border:1px solid #465365;border-radius:9px;padding:15px;background:#0a121e}
+.role h3,.clue b{color:var(--gold)}button,input{font:inherit}button{cursor:pointer;border:1px solid #697789;background:#263448;color:var(--ink);padding:10px 15px;border-radius:7px;transition:.2s}button:hover{border-color:var(--gold);background:#34445a}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#76583a;border-color:#c49b5d}.field{padding:10px;background:#080f19;color:var(--ink);border:1px solid #465365;border-radius:7px;min-width:0;width:100%}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.status{background:#243348;color:#c5d7e8;padding:5px 10px;border-radius:4px;font-size:12px}
+.progress{height:5px;background:#283342;margin:15px 0;overflow:hidden}.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.scene{height:250px;overflow:hidden;position:relative;border:1px solid #526071;border-radius:9px;margin:14px 0;background:#101b29;box-shadow:inset 0 0 55px #0009}
+.scene svg{width:100%;height:100%;display:block}.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#060a11b8);pointer-events:none}
+.doc{background:#dcd6c8;color:#252b32;padding:20px;border-radius:4px;white-space:pre-line;font-family:Georgia,"Noto Serif TC",serif;line-height:1.95;box-shadow:0 10px 25px #0005}
+.dochead{font:700 11px system-ui;letter-spacing:.15em;color:#766b5d;border-bottom:1px solid #b8ae9e;padding-bottom:8px;margin-bottom:12px}
+.choice{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;background:#172334;border:1px solid #465365;border-radius:7px}.choice strong{display:block;color:var(--gold)}.choice small{color:var(--muted)}.choice.selected{border-color:var(--gold);background:#302c25}
+.footer{text-align:center;color:#738092;font-size:12px;margin-top:30px}.warning{color:#dba39b}.clue p{margin-bottom:0}
+@media(max-width:650px){.grid,.clues{grid-template-columns:1fr}.panel{padding:15px}.scene{height:190px}}
 </style></head><body><main class="wrap">
-<div class="top"><span class="gold">CASE FILE / 06.18</span><span>互動閱讀 × 線索推理 × 雙人合作</span></div>
-<section id="landing"><div class="hero"><div class="eyebrow">THE MISSING GRADUATION FILM</div><h1>畢業倒數：<br><span class="gold">消失的畢業影片</span></h1><p class="muted">畢業典禮前一天，全班期待已久的畢業影片突然從共用資料夾消失。你們只有十二份留下來的紀錄，必須拼出檔案消失的真相。</p></div>
-<div class="panel"><h2>建立雙人調查室</h2><p class="muted">兩位玩家分別使用不同裝置。建立房間後，把代碼傳給另一位玩家；每一關兩人取得不同線索，討論後共同選擇。</p><div class="grid">
-<div class="role"><h3>調查員 A｜資料追蹤</h3><p class="small">擅長閱讀系統紀錄、時間線與數位足跡。</p><button id="createBtn" class="primary">建立房間並擔任 A</button></div>
-<div class="role"><h3>調查員 B｜人物訪談</h3><p class="small">擅長閱讀訊息、日記與人物證詞。</p><input id="roomInput" class="field" maxlength="6" placeholder="輸入六位數房間代碼"><button id="joinBtn">加入房間</button></div></div>
-<p id="connectMsg" class="small">多人連線需先填入 Firebase Web App 設定；也可先玩單機預覽。</p><div class="row"><button id="soloBtn">單機預覽</button><button id="configBtn">Firebase 設定說明</button></div>
-<div id="configHelp" class="small hidden"><p>在 Firebase Console 建立專案與 Web App，啟用 Authentication 的匿名登入及 Realtime Database。將專案設定填入本檔案底部的 FIREBASE_CONFIG。資料庫規則請限制已登入使用者讀寫，不要使用公開讀寫規則。設定完成後，兩台裝置開啟同一 GitHub Pages 網址，以房間代碼配對。</p></div></div></section>
+<div class="top"><span class="gold">RESTRICTED ARCHIVE / CASE 013</span><span>雙人合作・閱讀推理・十二份紀錄</span></div>
+<section id="landing"><div class="hero"><div class="eyebrow">THE THIRTEENTH SEAT</div><h1>午夜檔案：<br><span class="gold">第十三個座位</span></h1><p class="muted">凌晨 00:13，校內廣播突然響起：「請十三號座位的同學，立刻到舊視聽教室報到。」但這所學校，從來沒有十三號座位。隔天，一張畢業班合照裡，竟多出一個被刮去臉孔的人影。</p></div>
+<div class="panel"><h2>建立雙人調查室</h2><p class="muted">你們收到一封匿名郵件，寄件者只留下八個字：「不要相信點名紀錄。」調查員 A 與 B 將取得不同資料，必須交換線索才能拼出真相。</p>
+<div class="grid"><div class="role"><h3>調查員 A｜檔案分析</h3><p class="small">查看監視器、設備紀錄、時間線與校務資料。</p><button id="createBtn" class="primary">建立房間並擔任 A</button></div><div class="role"><h3>調查員 B｜現場訪查</h3><p class="small">查看日記、證詞、便條與目擊者說法。</p><input id="roomInput" class="field" maxlength="6" placeholder="輸入六位數房間代碼"><button id="joinBtn">加入房間</button></div></div>
+<p id="connectMsg" class="small">多人連線需先設定 Firebase；也可先用單機預覽閱讀完整故事。</p><div class="row"><button id="soloBtn">單機預覽</button><button id="configBtn">Firebase 設定說明</button></div><div id="configHelp" class="small hidden"><p>在 Firebase Console 建立專案與 Web App，啟用匿名登入及 Realtime Database，並將設定填入本檔案的 FIREBASE_CONFIG。未完成設定前，雙人房間無法連線。</p></div></div></section>
 <section id="game" class="hidden"><div class="row"><span id="roomLabel" class="status">單機模式</span><span id="playerLabel" class="status">調查員</span><span id="stageLabel" class="status">第 1 / 12 關</span></div><div class="progress"><span id="progressBar"></span></div>
-<div class="panel"><div class="eyebrow" id="chapterNo">FILE 01</div><h2 id="chapterTitle"></h2><span id="docType" class="status"></span><p id="intro" class="muted"></p><div class="doc"><div class="dochead" id="docHead"></div><div id="docText"></div></div>
-<div class="clues"><div class="clue"><b>調查員 A 的線索</b><p id="clueA" class="small"></p></div><div class="clue"><b>調查員 B 的線索</b><p id="clueB" class="small"></p></div></div><h3 class="gold">你們要怎麼做？</h3><p class="small muted">交換各自看到的線索，再共同決定。選擇會影響調查評價與結局。</p><div id="choices"></div><p id="feedback" class="small gold"></p><div class="row" style="justify-content:space-between;margin-top:15px"><button id="backBtn">回首頁</button><button id="nextBtn" class="primary" disabled>確認選擇並繼續</button></div></div><div class="panel"><b>調查紀錄</b><div id="log" class="small muted"></div></div></section>
-<div class="footer">一個關於記憶、信任與畢業的故事。請仔細閱讀每一份紀錄。</div></main>
+<div class="panel"><div class="eyebrow" id="chapterNo">FILE 01</div><h2 id="chapterTitle"></h2><span id="docType" class="status"></span><p id="intro" class="muted"></p><div id="scene" class="scene" aria-label="關卡場景插圖"></div><div class="doc"><div class="dochead" id="docHead"></div><div id="docText"></div></div>
+<div class="clues"><div class="clue" id="boxA"><b>調查員 A 的線索</b><p id="clueA" class="small"></p></div><div class="clue" id="boxB"><b>調查員 B 的線索</b><p id="clueB" class="small"></p></div></div>
+<h3 class="gold">你們要怎麼做？</h3><p class="small muted">先交換各自掌握的資訊，再選出最合理的推論。不要只憑直覺指認任何人。</p><div id="choices"></div><p id="feedback" class="small gold"></p><div class="row" style="justify-content:space-between;margin-top:15px"><button id="backBtn">回首頁</button><button id="nextBtn" class="primary" disabled>確認選擇並繼續</button></div></div><div class="panel"><b>調查紀錄</b><div id="log" class="small muted"></div></div></section>
+<div class="footer">檔案編號 013｜部分內容遭到塗改。請記住：看見的，不一定是真相。</div></main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getDatabase,ref,set,get,update,onValue,onDisconnect} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {getDatabase,ref,set,get,update,onValue} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 const FIREBASE_CONFIG={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",databaseURL:"https://YOUR_PROJECT-default-rtdb.firebaseio.com",projectId:"YOUR_PROJECT",appId:"YOUR_APP_ID"};
+// 每關：標題、文件類型、引言、文件抬頭、主文本、A 線索、B 線索、選項（文字、說明、分數）
 const chapters=[
-["消失的畢業影片","班級群組公告","畢業典禮前一天，班長發現畢業影片從共用資料夾消失。","班級群組｜06/17 16:20","班長：大家先不要慌，影片昨天還在！\n小安：我早上打開就找不到了。\n阿哲：是不是有人不小心刪掉？\n班長：先不要亂猜。\n小安：拜託一定要找回來，那是大家一起拍的。","雲端管理頁顯示：資料夾最後異動時間為昨天 21:14。","小安特別強調一定要找回來，卻沒有說自己最後看見影片的時間。",[["先查雲端活動紀錄","從時間與操作紀錄開始，避免太早懷疑同學。",2],["詢問最晚離開教室的人","從可能接觸電腦的人開始調查。",0]]],
-["不見不代表刪除","雲端系統紀錄","活動紀錄顯示，影片並非單純消失。","雲端硬碟｜活動紀錄","20:48　畢業影片_final.mp4 上傳完成\n21:02　檔名變更為「先不要播放.mp4」\n21:14　檔案移至另一個資料夾\n21:16　共用連結停止分享\n備註：移動檔案不等於永久刪除。","檔案被移動而非刪除，操作帳號是班級共用帳號。","「先不要播放」像是有人想暫停觀看，而不是單純整理檔案。",[["尋找檔案被移到哪裡","先定位檔案，確認是否能復原。",2],["追查誰使用共用帳號","找出當時可能操作電腦的人。",1]]],
-["最後登入的人","登入紀錄","共用帳號的登入紀錄出現線索，但還不足以證明任何人做了什麼。","資訊設備室｜登入紀錄","20:55　電腦教室 03　共用帳號登入\n21:13　檔案管理頁面開啟\n21:17　使用者登出\n系統提醒：共用帳號無法辨識實際操作者。","電腦教室 03 在 21:17 登出，系統沒有記錄使用者姓名。","當天有三位同學留下剪片，不能只憑登入時間認定其中一人有問題。",[["調閱電腦教室借用紀錄","交叉比對時間與使用者，保留查證空間。",2],["把紀錄貼到群組質問","可能快速得到回應，也可能誤會無辜的人。",0]]],
-["深夜的電腦教室","場地借用表","借用表找到當晚留在教室的人，也提醒你們：在場不代表做了某件事。","電腦教室｜設備借用表","20:30－21:30　畢業影片剪輯小組\n登記：阿哲、小安、班長\n備註：剪輯完成後需確認影片是否取得所有同學同意。","三人都在場且使用同一台電腦，無法判斷誰移動檔案。","備註提到取得同意，似乎有一段影片內容引起討論。",[["找出影片內容是否有爭議","了解影片本身，可能找到原因。",2],["分別詢問三位同學","取得不同說法，再比對是否一致。",1]]],
-["群組裡的提醒","私人訊息截圖","一張轉傳的訊息截圖，顯示有人曾提醒剪輯小組。","訊息截圖｜06/16 19:42","小安：那一段真的不要放進去。\n阿哲：可是大家都笑得很開心。\n小安：你沒有問過當事人。\n阿哲：我以為只是開玩笑。\n小安：如果影片公開，他一定會很難受。","對話發生在影片完成前，爭議片段早已被提出。","小安在意的是某位同學的感受，而不是影片品質。",[["尋找被提醒的那段影片","確認內容與當事人是否受到傷害。",2],["問阿哲為何沒有刪除片段","釐清他當時如何理解提醒。",1]]],
-["拍攝筆記","拍攝工作筆記","剪輯小組留下的筆記，記錄影片素材來源。","畢業影片拍攝筆記｜阿哲","素材 07：午休時大家模仿老師說話。\n素材 08：小凱忘詞，大家笑成一團。\n備註：小凱同意保留，但素材 07 還沒問過老師。\n提醒：不要把別人的尷尬當成笑點。","素材 07 尚未取得老師同意。","小凱同意保留自己的失誤畫面，但不代表其他素材也取得同意。",[["比對影片中的素材 07","找出是否有未經同意公開的內容。",2],["確認小凱是否真的同意","分清不同素材與當事人的意願。",2]]],
-["電腦裡的秘密","剪輯備忘錄","剪輯電腦暫存資料夾裡，有一份沒有寄出的備忘錄。","未完成備忘錄｜06/17 20:51","如果整支影片照原版播放，大家可能會很開心。\n但那段模仿老師的影片，老師本人並不知道。\n我不想破壞大家的心血，也不想讓任何人難堪。\n也許先把檔案藏起來，大家才會重新討論。","備忘錄提到先把檔案藏起來，與雲端紀錄的操作相符。","寫備忘錄的人似乎想暫停公開爭議片段，而不是毀掉成果。",[["追查備忘錄是誰留下的","確認動機與實際操作是否來自同一人。",2],["直接把備忘錄告訴全班","可能暴露私人想法，造成新的誤會。",0]]],
-["檔案去了哪裡","資料夾路徑紀錄","資訊老師協助查看雲端資料夾，找到影片目前的位置。","雲端資料夾路徑","共用雲端／畢業典禮／暫存／待確認\n檔案：先不要播放.mp4\n大小：428 MB\n狀態：仍可讀取\n原始檔未遭刪除，分享權限已關閉。","檔案仍存在「待確認」資料夾，並非垃圾桶。","分享權限關閉可能是為了暫停播放，而不是要讓檔案永遠消失。",[["先保留原始檔並備份","避免調查過程造成檔案損壞。",2],["立即重新開啟全班分享","先看影片再決定，可能再次傷害當事人。",0]]],
-["沒有送出的訊息","草稿訊息","小安的平板留著一則沒有送出的訊息。","訊息草稿｜收件人：剪輯小組","我知道大家花很多時間剪影片。\n可是老師不知道我們拍了那段模仿的畫面。\n我也擔心小凱看到大家一直重播他忘詞的片段會不舒服。\n我本來想自己處理，但不知道怎麼開口。","小安同時擔心老師與同學的感受。","草稿沒有送出，代表小安可能不知道如何把擔憂說清楚。",[["邀請小安說明整件事","讓當事人解釋，而不是替他下結論。",2],["把草稿當作定案證據","草稿不一定代表最後的行動。",0]]],
-["小安知道什麼","訪談紀錄","小安終於說出自己當晚做了什麼，也提到阿哲。","訪談摘要｜小安","小安：是我把影片移到待確認資料夾的。\n我沒有刪除它，只是關掉分享。\n阿哲知道我這麼做，但他沒有阻止我。\n我想等大家討論過，再決定要不要公開。\n我應該先告訴大家。","小安承認移動檔案與關閉分享，但原始檔仍完整。","阿哲當時知情，但是否同意小安的做法，還需要確認。",[["請小安與阿哲一起說明","讓兩人的說法互相補充。",2],["只追究小安移動檔案","聚焦行為責任，但可能忽略討論機會。",1]]],
-["原始片段","影片逐字描述","確認當事人意願後，你們查看原始素材的文字描述。","素材 07｜內容摘要","畫面：同學模仿老師上課時的口頭禪。\n背景：其他同學大笑。\n當事人回覆：我不希望這段在典禮上播放。\n素材 08：小凱已同意保留，但不希望被反覆取笑。","老師明確表示不希望素材 07 公開；素材 08 需要適當剪輯。","問題不是所有回憶都不能放，而是公開前要尊重當事人的意願。",[["刪除未經同意素材並重新剪輯","保留其他已取得同意的回憶。",2],["整支影片全部取消","避免爭議，但也讓共同成果消失。",1]]],
-["最後的決定","調查結案報告","畢業典禮即將開始。你們必須決定如何處理影片並向全班說明。","結案前最後紀錄","已確認：影片沒有被永久刪除。\n已確認：小安移動檔案並關閉分享。\n已確認：部分片段未取得當事人同意。\n仍需面對：小安未先告知全班，造成誤會。\n現在，輪到你們做出最後決定。","證據顯示小安想暫停公開爭議片段，但處理方式不夠妥當。","影片可以重新剪輯；尊重當事人與說明真相，兩件事都不能少。",[["公開說明、刪除未同意片段，再播放修正版","承認處理方式的問題，也保留共同回憶。",3],["不再播放影片，向全班說明原因","以尊重與安全為優先。",2],["不說明原因，直接播放原影片","忽略當事人意願，可能造成新的傷害。",0]]]
+["凌晨的廣播","校內廣播逐字稿","凌晨 00:13，值班警衛在空無一人的校園聽見點名聲。廣播結束後，舊視聽教室的門禁紀錄竟顯示有人進入。","警衛室錄音轉寫｜週四 00:13","「十三號座位的同學，請到舊視聽教室。」
+（雜音 4 秒）
+「你不該還留在名單上。」
+錄音於 00:14 自動中斷。","廣播主機紀錄顯示，音檔不是即時播送，而是由校內終端排程播放。","警衛說最後一句不像廣播員的聲音，像有人貼近麥克風低聲說話。",[["先查廣播主機的排程紀錄","確認音檔來源與播放時間，不急著猜測說話者。",2],["立刻去舊視聽教室","現場可能留下痕跡，但不要單獨行動。",1]]],
+["多出來的人","畢業合照檔案","隔天早上，畢業班群組流傳一張合照。照片右側多出一個模糊人影，臉部被黑色筆跡覆蓋。","照片檔案資訊｜IMG_0617","拍攝時間：週三 16:42
+拍攝地點：活動中心前
+原始檔尺寸：4032 × 3024
+備註：群組版本與相機原始檔的檔案大小不同。","原始檔建立於 16:42，群組版本卻在 23:58 被重新匯出。","照片裡多出的身影穿著舊式運動外套，袖口有一條白色縫線。",[["比對原始檔與群組版本","先確認人影是後製加入，還是原本就在畫面裡。",2],["直接詢問照片裡的人是誰","線索不足，容易讓無辜的人被誤認。",0]]],
+["不存在的座位","教室座位配置圖","學校提供的歷屆教室配置圖都只有十二排。可是舊視聽教室門口，卻貼著一張被撕去一角的座位表。","舊視聽教室｜座位表（殘頁）","第一排：01、02、03、04
+第二排：05、06、07、08
+第三排：09、10、11、12
+右下角殘留半個數字，像是「13」。
+紙張背面寫著：不要把空位補上。","座位表紙張年份為五年前，並非近期製作。","清潔人員記得，這間教室以前曾擺過第十三張椅子，後來某天突然被搬走。",[["查詢五年前的教室設備清冊","確認是否曾有第十三張椅子。",2],["認定有人刻意藏起一名學生","目前只有座位殘頁，不能直接推定身分。",0]]],
+["被刪除的點名","校務系統備份","資訊組提供一份舊點名資料。某個學期的紀錄中，十三號欄位曾經存在，後來整欄被刪除。","校務系統備份｜五年前 9 月","班級：三年二班
+座號 11：林以辰
+座號 12：陳予安
+座號 13：■■■■（資料遭遮蔽）
+修改時間：09/03 18:06
+修改者：管理者權限","刪除欄位的操作帳號屬於行政端，無法確認實際操作者。","當年的同學說，開學後曾有一位轉學生短暫坐在最後一排，但沒有人記得他的名字。",[["尋找當年轉學生的紙本資料","用不同來源交叉比對，不只依賴系統。",2],["直接登入管理者帳號追查","未經授權操作系統，會破壞證據。",0]]],
+["走廊盡頭的燈","監視器維修紀錄","舊視聽教室外的監視器在五年前停用，維修單上卻有一筆奇怪的夜間測試。","總務處設備維修單｜09/03","19:40：走廊監視器畫面異常。
+20:05：畫面恢復，測試人員簽名欄空白。
+備註：走廊盡頭的燈請勿關閉。
+紙張背面另有鉛筆字：他還在等。","當晚 19:40 至 20:05 的監視器影像已不在主機，但系統曾自動備份縮圖。","工友說那盞燈原本照著一張椅子，椅子被搬走後，燈卻一直沒有關。",[["調閱備份縮圖與維修人員名冊","用影像和紙本紀錄確認當晚狀況。",2],["關掉走廊的燈測試反應","這不會帶來可靠證據，反而可能破壞現場。",0]]],
+["沒有寄出的信","手寫信影本","在舊教職員室的抽屜裡，找到一封沒有寄出的信。信封上沒有收件人，只有「給還記得我的人」。","信件日期：五年前 09/04","我沒有離開學校。
+只是大家的名冊裡，再也沒有我的名字。
+那天我把椅子留在原位，想等有人問我為什麼沒來。
+可是第二天，所有人都說那個位置本來就是空的。","紙張上的指紋不完整，無法辨識寫信者；信紙來自學校舊信紙。","字跡中的「椅」字寫法，與座位表背面的鉛筆字相同。",[["比對其他舊文件的字跡","找出可能的書寫者，但保留不確定性。",2],["把信件內容當成靈異事件證據","文字可能是情緒表達，仍須查證背景。",0]]],
+["照片背後","畢業紀念冊","一張被剪下來的舊照片藏在紀念冊封底。照片裡有十三名學生，但名冊只列十二人。","五年前畢業紀念冊｜照片背註","背面鉛筆字：如果你看到這張照片，代表有人終於開始找了。
+照片左側人物的校牌被折起來，胸前別著一枚銀色紙星星。","照片拍攝時間比名冊最後修改時間早兩天。","當年同學記得有人總在制服上別銀色紙星星，說那是「提醒自己不要被忘記」。",[["找出紙星星的來源","可能連結到當年的班級活動或個人物品。",2],["只憑照片指認某位同學","照片不足以證明身分，需更多證據。",0]]],
+["被鎖住的抽屜","器材室借用簿","器材室有一只抽屜多年未開，借用簿顯示五年前有人借走一把鑰匙，卻沒有歸還紀錄。","器材室借用簿｜鑰匙編號 13","借出：09/03 17:52
+用途：取回個人物品
+借用人簽名：許老師
+歸還欄：空白
+管理員備註：抽屜內物品不得丟棄。","許老師當年是三年二班導師，現在已調離學校。","器材室管理員說，抽屜裡放著一本學生作品簿，封面貼著銀色紙星星。",[["聯絡許老師並詢問鑰匙用途","讓當事人說明當年的處理經過。",2],["撬開抽屜找答案","可能損壞重要物品，也不是正當調查方式。",0]]],
+["錄音裡的名字","舊錄音帶數位檔","錄音帶裡有一段五年前的班級點名。念到十二號後，老師停頓了很久，接著念出一個名字。","數位化錄音｜09/03 早自習","老師：十一號，林以辰。
+老師：十二號，陳予安。
+（停頓 7 秒）
+老師：……周、周以澄。
+學生：老師，你不是說不能點那個名字嗎？
+錄音結束。","錄音檔建立時間與舊點名備份吻合，未見後製剪接痕跡。","一位當年同學聽見名字後，低聲說：「原來他真的有來過。」",[["確認名字是否出現在其他紙本紀錄","多方查證姓名與座號的關聯。",2],["立即公開錄音指控學校","可能讓當事人再次受到傷害，應先確認事實。",0]]],
+["許老師的說明","訪談逐字稿","許老師終於願意接受訪談。他承認自己保管過第十三號座位的物品，但說當年有一件事被大家誤解。","訪談紀錄｜許老師","「周以澄不是不存在的學生。他因家庭因素暫時離校，後來轉學。那段時間，他曾回校拿作品，請我不要讓同學知道他的狀況。」
+「我把他的座位留著，是想等他回來。後來有人把這件事傳成他在學校失蹤。」","許老師承認曾要求行政端暫時隱去資料，但沒有授權刪除正式學籍。","許老師說，當年有人把周以澄的照片剪掉，並非學校要求，而是「有人怕他被找到」。",[["追查是誰剪掉照片","釐清謠言如何開始，以及照片為何遭到修改。",2],["認定許老師就是幕後黑手","他的說法仍有待其他資料驗證。",0]]],
+["最後一張便條","匿名便條","你們收到第二封匿名郵件，附件是一張便條。這次，寄件者留下了自己的名字縮寫。","便條｜夾在畢業紀念冊中","我剪掉照片，是因為那天大家笑他哭了。
+我以為只要把他從照片裡拿掉，就沒有人會再提起那件事。
+但我忘了，刪掉一個人的影像，不代表事情就會消失。
+——Y.A.","縮寫 Y.A. 與當年十二號陳予安的姓名相符，但仍需本人確認。","便條的折痕與陳予安交來的舊紀念冊相同。",[["邀請陳予安說明並確認便條","讓相關人物親自說出當年的經過。",2],["把縮寫當作定罪證據","縮寫可能被仿寫，仍須查證。",0]]],
+["第十三個座位","結案紀錄","所有線索終於拼在一起。你們必須決定如何公開真相：既不能繼續讓謠言流傳，也不能把別人的隱私當成解謎獎品。","檔案 013｜最終核對","已確認：周以澄曾是三年二班學生，後因家庭因素轉學。
+已確認：第十三號座位是老師為他保留的座位。
+已確認：照片遭同學剪裁，點名資料遭不當修改。
+尚需尊重：周以澄是否願意讓自己的故事被公開。
+最後問題：真相應該如何被說出？","系統資料與錄音、紙本資料互相吻合，足以證明第十三號座位曾經存在。","陳予安願意承認剪照的行為，但希望先取得周以澄本人同意，再公開他的故事。",[["公開經查證的事實，遮蔽個人隱私並道歉","還原事件，也尊重當事人是否願意曝光。",3],["只公開校方資料錯誤，不提同學剪照","避免傷害，但仍留下部分真相未被說明。",2],["把所有姓名與資料完整貼上網","看似公開透明，卻可能再次傷害當事人。",0]]]
+];
+const arts=[
+'<rect width="900" height="260" fill="#101c2a"/><rect y="180" width="900" height="80" fill="#080e16"/><path d="M0 0h900v28H0z" fill="#1c2c3d"/><path d="M90 0v180M810 0v180" stroke="#425267" stroke-width="8"/><rect x="330" y="42" width="240" height="95" rx="4" fill="#070b12" stroke="#b08b56" stroke-width="3"/><text x="450" y="100" text-anchor="middle" fill="#d8b778" font-size="24">00:13</text><path d="M0 180L450 120 900 180" fill="#182638"/><circle cx="450" cy="148" r="5" fill="#c76b60"/>',
+'<rect width="900" height="260" fill="#172333"/><rect x="120" y="25" width="660" height="200" fill="#d5d0c3" stroke="#897e6b" stroke-width="8"/><g fill="#39495b"><rect x="150" y="48" width="180" height="130"/><rect x="360" y="48" width="180" height="130"/><rect x="570" y="48" width="180" height="130"/></g><g fill="#d8b778"><circle cx="240" cy="95" r="20"/><circle cx="450" cy="95" r="20"/><circle cx="660" cy="95" r="20"/></g><path d="M420 48h60v130h-60z" fill="#111923" opacity=".9"/><path d="M432 55l35 100M467 55l-35 100" stroke="#bd625d" stroke-width="5"/>',
+'<rect width="900" height="260" fill="#182536"/><path d="M80 0v240M820 0v240M80 0h740" stroke="#718093" stroke-width="10"/><g fill="#27394d" stroke="#a1a8a9" stroke-width="3"><rect x="150" y="35" width="600" height="170"/><path d="M150 90h600M150 145h600M300 35v170M450 35v170M600 35v170"/></g><rect x="685" y="150" width="65" height="55" fill="#b58a4f"/><text x="715" y="188" fill="#111" text-anchor="middle" font-size="30">?</text>',
+'<rect width="900" height="260" fill="#101b29"/><rect x="90" y="20" width="720" height="220" fill="#d9d3c6"/><g fill="#293848"><rect x="140" y="45" width="620" height="30"/><rect x="140" y="95" width="620" height="30"/><rect x="140" y="145" width="620" height="30"/></g><g fill="#c9a36a"><rect x="165" y="52" width="20" height="15"/><rect x="190" y="52" width="20" height="15"/><rect x="165" y="102" width="20" height="15"/><rect x="190" y="102" width="20" height="15"/></g><rect x="650" y="145" width="110" height="30" fill="#9c5551"/>',
+'<rect width="900" height="260" fill="#0d1724"/><path d="M0 0h900v260H0z" fill="#182536"/><path d="M90 0v260M810 0v260" stroke="#45576a" stroke-width="12"/><path d="M90 0L450 110 810 0" fill="#223449"/><path d="M90 260L450 130 810 260" fill="#0a111b"/><rect x="420" y="35" width="60" height="95" fill="#e0bc79" opacity=".75"/><circle cx="450" cy="80" r="95" fill="#d6b879" opacity=".08"/>',
+'<rect width="900" height="260" fill="#1b2733"/><rect x="180" y="35" width="540" height="190" fill="#d8d0bd"/><path d="M230 75h440M230 110h440M230 145h300" stroke="#857a6a" stroke-width="4"/><path d="M520 160q70-45 125 0" fill="none" stroke="#9d5b50" stroke-width="5"/><rect x="90" y="0" width="80" height="260" fill="#101824"/><rect x="730" y="0" width="80" height="260" fill="#101824"/>',
+'<rect width="900" height="260" fill="#172232"/><rect x="110" y="20" width="680" height="220" fill="#d8d2c4"/><g fill="#27384a"><rect x="140" y="48" width="190" height="150"/><rect x="355" y="48" width="190" height="150"/><rect x="570" y="48" width="190" height="150"/></g><path d="M180 175q35-80 70 0M395 175q35-80 70 0M610 175q35-80 70 0" fill="#d7b77a"/><path d="M430 48l40 150" stroke="#b85c58" stroke-width="4"/>',
+'<rect width="900" height="260" fill="#101a26"/><rect x="180" y="25" width="540" height="220" rx="6" fill="#3c3026" stroke="#8c7658" stroke-width="8"/><rect x="220" y="65" width="460" height="135" fill="#171d25"/><circle cx="450" cy="130" r="42" fill="#c9a76e"/><path d="M450 88v84M408 130h84" stroke="#6d5740" stroke-width="5"/><rect x="420" y="205" width="60" height="20" fill="#8a6d4e"/>',
+'<rect width="900" height="260" fill="#172435"/><rect x="80" y="25" width="740" height="205" fill="#283849"/><path d="M80 25l370 95 370-95" fill="#405269"/><rect x="180" y="65" width="540" height="125" fill="#0b121c"/><path d="M220 95h460M220 130h320M220 165h400" stroke="#b9a27a" stroke-width="5"/><circle cx="700" cy="150" r="25" fill="#9d5a53"/>',
+'<rect width="900" height="260" fill="#111b28"/><rect x="130" y="25" width="640" height="210" fill="#d6d0c2"/><rect x="170" y="55" width="560" height="145" fill="#263647"/><path d="M200 180q100-130 200 0t200 0" fill="none" stroke="#d7b77a" stroke-width="6"/><path d="M430 55v145" stroke="#a65a55" stroke-width="4"/><circle cx="430" cy="115" r="32" fill="#d7b77a" opacity=".25"/>',
+'<rect width="900" height="260" fill="#1a2431"/><path d="M0 30h900M0 220h900" stroke="#718093" stroke-width="5"/><rect x="250" y="35" width="400" height="190" fill="#d7d0c1"/><path d="M300 75h300M300 110h300M300 145h210" stroke="#80786d" stroke-width="4"/><path d="M650 35l-70 190" stroke="#b85c58" stroke-width="5"/><circle cx="610" cy="75" r="9" fill="#d8b778"/>',
+'<rect width="900" height="260" fill="#0b121d"/><path d="M0 210L180 90 350 180 510 65 700 175 900 70v190H0z" fill="#1e3042"/><rect x="335" y="45" width="230" height="160" fill="#d8d1c4" stroke="#b28d58" stroke-width="6"/><rect x="370" y="80" width="160" height="95" fill="#152333"/><text x="450" y="140" text-anchor="middle" font-size="24" fill="#d8b778">13</text><path d="M0 230h900" stroke="#8b9aaa" stroke-width="2"/>'
 ];
 let stage=0,score=0,selected=-1,role="solo",roomCode="",db=null,roomUnsub=null,history=[],online=false;
 const el=id=>document.getElementById(id);
 function showGame(){el("landing").classList.add("hidden");el("game").classList.remove("hidden");render();}
-function render(){const c=chapters[stage];selected=-1;el("stageLabel").textContent="第 "+(stage+1)+" / 12 關";el("chapterNo").textContent="FILE "+String(stage+1).padStart(2,"0");el("chapterTitle").textContent=c[0];el("docType").textContent=c[1];el("intro").textContent=c[2];el("docHead").textContent=c[3];el("docText").textContent=c[4];el("clueA").textContent=c[5];el("clueB").textContent=c[6];el("progressBar").style.width=((stage+1)/12*100)+"%";el("feedback").textContent="";el("nextBtn").disabled=true;el("nextBtn").textContent=stage===11?"查看結局":"確認選擇並繼續";el("choices").innerHTML="";c[7].forEach((o,i)=>{const b=document.createElement("button");b.className="choice";const strong=document.createElement("strong");strong.textContent=String.fromCharCode(65+i)+"｜"+o[0];const small=document.createElement("small");small.textContent=o[1];b.append(strong,small);b.onclick=()=>{selected=i;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");el("nextBtn").disabled=false;};el("choices").appendChild(b);});el("log").textContent=history.map(x=>"第 "+x.n+" 關："+x.t+"｜"+x.choice).join("　／　");}
-function finish(){const ending=score>=20?"你們找回了影片，也找回彼此的信任。全班刪除未經同意的片段、重新剪輯，並在典禮前說明。這次的影片不再追求完美，而是留下真正尊重每個人的回憶。":score>=13?"你們選擇先保護當事人的感受，影片沒有在典禮上播放。雖然有人失望，但你們把事件說清楚，也約定公開影像前先取得同意。":"你們急著找出責任，卻忽略影片中人物的感受。原始影片沒有被刪除，但爭議仍未解決。找到檔案不等於解決問題，閱讀證據也要理解人的處境。";el("game").innerHTML='<div class="hero"><div class="eyebrow">CASE CLOSED</div><h1>調查結束</h1><p class="gold">你們完成了十二份檔案的調查。</p></div><div class="panel"><h2>最終結局</h2><p>'+ending+'</p><p class="muted">調查判斷分數：'+score+'</p><button onclick="location.reload()" class="primary">重新開始</button></div>';}
+function render(){const c=chapters[stage];selected=-1;el("stageLabel").textContent="第 "+(stage+1)+" / 12 關";el("chapterNo").textContent="CASE 013 / FILE "+String(stage+1).padStart(2,"0");el("chapterTitle").textContent=c[0];el("docType").textContent=c[1];el("intro").textContent=c[2];el("docHead").textContent=c[3];el("docText").textContent=c[4];el("clueA").textContent=c[5];el("clueB").textContent=c[6];el("progressBar").style.width=((stage+1)/12*100)+"%";el("feedback").textContent="";el("nextBtn").disabled=true;el("nextBtn").textContent=stage===11?"查看結局":"確認選擇並繼續";el("choices").innerHTML="";el("scene").innerHTML='<svg viewBox="0 0 900 260" role="img" aria-label="關卡場景">'+arts[stage]+'</svg>';el("boxA").classList.toggle("hidden",role==="B");el("boxB").classList.toggle("hidden",role==="A");c[7].forEach((o,i)=>{const b=document.createElement("button");b.className="choice";const strong=document.createElement("strong");strong.textContent=String.fromCharCode(65+i)+"｜"+o[0];const small=document.createElement("small");small.textContent=o[1];b.append(strong,small);b.onclick=()=>{selected=i;document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");el("nextBtn").disabled=false;};el("choices").appendChild(b);});el("log").textContent=history.map(x=>"第 "+x.n+" 關："+x.t+"｜"+x.choice).join("　／　");}
+function finish(){const ending=score>=22?"你們找回了第十三個座位背後的真相。周以澄確實曾是班上的一員，因家庭因素轉學；有人出於愧疚剪掉照片，有人為了保護隱私修改資料，卻讓謠言變成了更深的傷害。你們公開經查證的事實、向當事人道歉，並把是否公開個人故事的決定交還給他。":"你們找到了關鍵線索，卻仍有部分選擇太過急促。第十三個座位不再只是校園傳聞，但周以澄的故事仍需要被尊重地說出。真正的結案，不是找出一個人來怪罪，而是讓被忽略的聲音重新被聽見。";el("game").innerHTML='<div class="hero"><div class="eyebrow">CASE 013 / CLOSED</div><h1>檔案暫時解封</h1><p class="gold">你們完成了十二份紀錄的調查。</p></div><div class="panel"><h2>最終結局</h2><p>'+ending+'</p><p class="muted">調查判斷分數：'+score+'</p><button onclick="location.reload()" class="primary">重新開始</button></div>';}
 el("nextBtn").onclick=async()=>{if(selected<0)return;const c=chapters[stage],o=c[7][selected];score+=o[2];history.push({n:stage+1,t:c[0],choice:o[0]});if(online&&db)await update(ref(db,"rooms/"+roomCode),{stage:stage+1,score,history,updatedAt:Date.now()});if(stage===11){finish();return;}stage++;render();};
 el("soloBtn").onclick=()=>{role="solo";el("roomLabel").textContent="單機預覽";el("playerLabel").textContent="完整線索視角";showGame();};
 el("backBtn").onclick=()=>{if(roomUnsub)roomUnsub();location.reload();};
