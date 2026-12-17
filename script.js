@@ -15,19 +15,16 @@ const ART={0:'<circle class="glow" cx="78" cy="14" r="8" fill="#f3e2b0"/><path d
 7:'<circle cx="34" cy="28" r="14" fill="none" stroke="#c9c9ff" stroke-width="3"/><circle cx="66" cy="28" r="14" fill="none" stroke="#c9c9ff" stroke-width="3"/><circle class="glow" cx="34" cy="28" r="3" fill="#c9c9ff"/><circle class="glow" cx="66" cy="28" r="3" fill="#c9c9ff"/><path d="M34 42h32" stroke="#c9c9ff" stroke-width="2"/>',
 8:'<path d="M10 54V14h80v40M10 28h80M10 41h80" fill="none" stroke="#000" stroke-width="2"/><rect class="glow" x="44" y="16" width="12" height="10" fill="#c22"/>'};
 function art(n){let a=document.getElementById("art");if(!a){a=document.createElementNS("http://www.w3.org/2000/svg","svg");a.id="art";a.setAttribute("viewBox","0 0 100 60");a.setAttribute("preserveAspectRatio","xMidYMid slice");$("#scene").prepend(a)}a.innerHTML=ART[n]||""}
-const HAND='<svg class="hand" viewBox="0 0 300 130" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c7a0"/><stop offset=".6" stop-color="#d9a073"/><stop offset="1" stop-color="#9a6644"/></linearGradient><radialGradient id="fg" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#f8d5b2"/><stop offset="1" stop-color="#c98f63"/></radialGradient></defs><path d="M55 130C55 78 95 56 150 56s95 22 95 74z" fill="url(#sk)"/><rect x="70" y="106" width="160" height="24" fill="#1a1a1f"/><g stroke="#8a5a3a" stroke-width="1.5"><ellipse cx="92" cy="52" rx="20" ry="30" fill="url(#fg)"/><ellipse cx="132" cy="40" rx="21" ry="34" fill="url(#fg)"/><ellipse cx="172" cy="40" rx="21" ry="34" fill="url(#fg)"/><ellipse cx="210" cy="52" rx="19" ry="29" fill="url(#fg)"/><ellipse cx="52" cy="78" rx="16" ry="30" fill="url(#fg)" transform="rotate(-40 52 78)"/></g><g fill="#f4dcc4" opacity=".8"><ellipse cx="92" cy="30" rx="9" ry="6"/><ellipse cx="132" cy="14" rx="9" ry="6"/><ellipse cx="172" cy="14" rx="9" ry="6"/><ellipse cx="210" cy="28" rx="8" ry="5"/></g></svg>';
-const held=h=>`<div class="held"><div class="paper">${h}</div>${HAND}</div>`;
-document.addEventListener("mousemove",e=>{const h=document.querySelector(".held");if(!h||S.set.calm)return;h.style.setProperty("--ry",((e.clientX/innerWidth-.5)*14).toFixed(1)+"deg");h.style.setProperty("--rx",(4-(e.clientY/innerHeight-.5)*10).toFixed(1)+"deg")});
-document.addEventListener("touchmove",e=>{const h=document.querySelector(".held"),t=e.touches[0];if(!h||S.set.calm||!t)return;h.style.setProperty("--ry",((t.clientX/innerWidth-.5)*14).toFixed(1)+"deg")},{passive:true});
+const documentCard=h=>`<article class="paper document">${h}</article>`;
 function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg0";art(0);Scene3.set(0,S.set);$("#ttl").textContent="第八份檔案";$("#prog").textContent="";
- el(`<h1>第八份檔案：被抹去的真相 <small>v3</small></h1><p class="story">深夜，一封沒有寄件人的郵件：「歷史並沒有消失，只是有人不希望你看見它。」附件是編號008的機密檔案。你必須閱讀八份檔案，找出被抹去的真相。你的每個選擇都會影響後續劇情與結局。</p>
+ el(`<p class="eyebrow">CASE FILE 008 · INTERACTIVE READING MYSTERY</p><h1>第八份檔案：被抹去的真相</h1><p class="story">深夜，一封沒有寄件人的郵件：「歷史並沒有消失，只是有人不希望你看見它。」附件是編號008的機密檔案。你必須閱讀八份檔案，找出被抹去的真相。你的每個選擇都會影響後續劇情與結局。</p>
  <p>操作：閱讀文本→完成推理任務（可用分階段提示）→做出選擇。點右上「線索冊」可重讀資料。<br><small>※ 本遊戲人物、事件、文件皆為虛構（青嶼港為虛構地點）。</small></p>
  <p><small>🔊 按下開始或繼續後會啟用音效與 3D 場景，可在「設定」調整或靜音；也可在關卡中按「調查場景」點擊場景物件找補充線索。</small></p><button class="opt" id="go">開始遊戲</button>${S.lv||S.end?'<button class="opt" id="cont">繼續遊戲</button>':""}`);
  $("#go").onclick=()=>{Aud.init(S.set);if(S.lv&&!confirm("將清除舊進度，確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();render()};
  const c=$("#cont");if(c)c.onclick=()=>{Aud.init(S.set);render()}}
 function render(){if(S.end||S.lv>=8)return ending();const L=ST.levels[S.lv];
  document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg"+L.bg;art(L.bg);Scene3.set(L.bg,S.set);Aud.level(L.bg);$("#ttl").textContent=L.t;$("#prog").textContent=(S.lv+1)+"/8";
- let h=held(esc(L.txt+(L.ex?L.ex(S):"")));
+ let h=documentCard(esc(L.txt+(L.ex?L.ex(S):"")));
  if(S.ph==0&&L.pz){h+=`<h2>推理任務</h2><p>${L.pz.q}</p><div id="pz"></div><div id="msg"></div><button id="hb">提示（${S.hint}/3）</button><div id="hh" class="hint"></div>`}
  else if(S.ph==0){S.ph=1}
  if(S.ph==1){h+=`<h2>你的選擇</h2>`+L.ch.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}
@@ -54,7 +51,7 @@ function modal(h){$("#mb").innerHTML=h;$("#modal").hidden=false}
 $("#mx").onclick=()=>$("#modal").hidden=true;
 $("#bClue").onclick=()=>{let h="<h2>線索收藏冊</h2>";Object.keys(ST.clues).forEach(c=>h+=S.clues.includes(c)?`<div class="clue">✔ ${ST.clues[c][0]}<br><small>來源：${ST.clues[c][1]}</small></div>`:`<div>？？？（尚未取得）</div>`);
  h+="<h2>重讀已閱讀資料</h2>"+ST.levels.slice(0,Math.min(S.lv+1,8)).map((l,i)=>`<button class="opt" data-r="${i}">${l.t}</button>`).join("");modal(h);
- document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const l=ST.levels[+b.dataset.r];modal(`<h2>${l.t}</h2>${held(esc(l.txt))}`)})};
+ document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const l=ST.levels[+b.dataset.r];modal(`<h2>${l.t}</h2>${documentCard(esc(l.txt))}`)})};
 $("#bSet").onclick=()=>{const s=S.set,ck=v=>v?"checked":"";modal(`<h2>設定</h2><label><input type="checkbox" id="m1" ${ck(s.m)}> 背景音樂</label> <input type="range" id="mv" min="0" max="1" step=".05" value="${s.mv}"><br><label><input type="checkbox" id="a1" ${ck(s.a)}> 環境音效</label> <input type="range" id="av" min="0" max="1" step=".05" value="${s.av}"><br><label><input type="checkbox" id="mu" ${ck(s.mute)}> 全部靜音</label><br><label><input type="checkbox" id="lq" ${ck(s.lq)}> 低畫質模式（舊裝置建議勾選）</label><br><label><input type="checkbox" id="cm" ${ck(s.calm)}> 減少動畫</label><br><br><button id="hm">回首頁</button>`);
  const up=()=>{s.m=+$("#m1").checked;s.mv=+$("#mv").value;s.a=+$("#a1").checked;s.av=+$("#av").value;s.mute=+$("#mu").checked;s.lq=+$("#lq").checked;s.calm=+$("#cm").checked;document.body.classList.toggle("calm",!!s.calm);Aud.apply();save()};
  ["m1","mv","a1","av","mu","cm"].forEach(i=>{$("#"+i).oninput=$("#"+i).onchange=up});$("#lq").onchange=()=>{up();Scene3.refresh()};$("#hm").onclick=()=>{$("#modal").hidden=true;home()}};
