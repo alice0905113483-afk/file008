@@ -1,5 +1,6 @@
 // 3D 場景（Three.js r128，MIT，由 cdnjs 載入；載入失敗時自動改用平面場景）。模型皆為程式生成。
-const Scene3=(()=>{let R,sc,cam,cv,clk,A=[],K=[],pts,rain,cur=-1,want=-1,t0=0,invm=0,ray,mv,so={},ok=0,pend=null;
+const Scene3=(()=>{
+const ASSET_ROOT=new URL('../assets/backgrounds/',document.querySelector('script[src*="scene3d.js"]').src).href;let R,sc,cam,cv,clk,A=[],K=[],pts,rain,cur=-1,want=-1,t0=0,invm=0,ray,mv,so={},ok=0,pend=null;
 const M=(sh,s,p,col,o={})=>{const g=sh=='b'?new THREE.BoxGeometry(...s):sh=='c'?new THREE.CylinderGeometry(s[0],s[0],s[1],20):sh=='s'?new THREE.SphereGeometry(s[0],14,10):new THREE.PlaneGeometry(...s);
  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:.85,metalness:.1,emissive:o.e||0,emissiveIntensity:o.e?1:0,side:2}));
  m.position.set(...p);if(o.r)m.rotation.set(...o.r);m.userData.y0=p[1];m.userData.z0=p[2];sc.add(m);
@@ -42,7 +43,7 @@ const HS={1:[[.5,.6,'螢幕角落顯示：收件匣第008封，寄件地點標�
 7:[[.5,.6,'磁帶側標籤寫著：3月20日，僅此一份。']],8:[[.5,.6,'第八份檔案的封面沒有署名，只寫著：由你完成。']]};
 const FL=[.04,.14,.1,.08,.06,.07,.05,.12,.05],TINT={true:0xffe6a8,wrong:0xff7a7a,bury:0x555555,part:0xffffff};let plt;
 function soft(c0,c1){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,c0);r.addColorStop(1,c1);g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
-function plate(n){const tx=new THREE.TextureLoader().load('../assets/backgrounds/bg'+n+'.jpg');const m=new THREE.MeshBasicMaterial({map:tx,color:0xffffff});plt=new THREE.Mesh(new THREE.PlaneGeometry(27,15.2),m);plt.position.z=-9;
+function plate(n){const tx=new THREE.TextureLoader().load(new URL('bg'+n+'.jpg',ASSET_ROOT).href);const m=new THREE.MeshBasicMaterial({map:tx,color:0xffffff});plt=new THREE.Mesh(new THREE.PlaneGeometry(27,15.2),m);plt.position.z=-9;
  plt.userData.tint=new THREE.Color(pend?TINT[pend]:0xffffff);plt.userData.fl=FL[n]||.05;sc.add(plt);A.push([plt,'plt',0,1]);
  if(!so.lq){const ft=soft('rgba(180,170,150,.35)','rgba(0,0,0,0)');[[-3,-4],[4,-5.5]].forEach(([x,z],i)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(16,7),new THREE.MeshBasicMaterial({map:ft,transparent:true,opacity:.5,depthWrite:false}));f.position.set(x,-.5,z);f.userData.x0=x;sc.add(f);A.push([f,'fog',i*2,1])})}
  const sp=soft('rgba(255,120,90,1)','rgba(255,120,90,0)');(HS[n]||[]).forEach(([u,v,t],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sp,transparent:true,depthWrite:false}));s.position.set((u-.5)*27,(.5-v)*15.2,-8.8);s.userData.c=t;sc.add(s);K.push(s);A.push([s,'pulse',i*2,1])})}
