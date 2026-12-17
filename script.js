@@ -25,13 +25,13 @@ function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").
  <p><small>🔊 按下開始或繼續後會啟用音效與 3D 場景，可在「設定」調整或靜音；也可在關卡中按「調查場景」點擊場景物件找補充線索。</small></p><button class="opt" id="go">開始遊戲</button>${S.lv||S.end?'<button class="opt" id="cont">繼續遊戲</button>':""}`);
  $("#go").onclick=()=>{Aud.init(S.set);if(S.lv&&!confirm("將清除舊進度，確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();render()};
  const c=$("#cont");if(c)c.onclick=()=>{Aud.init(S.set);render()}}
-function render(){if(S.end||S.lv>=8)return ending();const L=ST.levels[S.lv];
- document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg"+L.bg;art(L.bg);Scene3.set(L.bg,S.set);Aud.level(L.bg);$("#ttl").textContent=L.t;$("#prog").textContent=(S.lv+1)+"/8";
+function render(){if(S.end||S.lv>=ST.levels.length)return ending();const L=ST.levels[S.lv];
+ document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg"+L.bg;art(L.bg);Scene3.set(L.bg,S.set);Aud.level(L.bg);$("#ttl").textContent=L.t;$("#prog").textContent=(S.lv+1)+"/"+ST.levels.length;
  let h=held(esc(L.txt+(L.ex?L.ex(S):"")));
  if(S.ph==0&&L.pz){h+=`<h2>推理任務</h2><p>${L.pz.q}</p><div id="pz"></div><div id="msg"></div><button id="hb">提示（${S.hint}/3）</button><div id="hh" class="hint"></div>`}
  else if(S.ph==0){S.ph=1}
  if(S.ph==1){h+=`<h2>你的選擇</h2>`+L.ch.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o[0])}</button>`).join("")}
- if(S.ph==2){const o=L.ch[S.ch[S.lv].i];h+=`<div class="fb">${esc(o[1])}</div><button class="opt" id="nx">${S.lv==7?"查看結局":"前往下一關"}</button>`}
+ if(S.ph==2){const o=L.ch[S.ch[S.lv].i];h+=`<div class="fb">${esc(o[1])}</div><button class="opt" id="nx">${S.lv===ST.levels.length-1?"查看結局":"前往下一關"}</button>`}
  el(h);
  const hh=$("#hh");if(hh&&L.pz)hh.innerHTML=L.pz.h.slice(0,S.hint).map((x,i)=>`${i+1}. ${x}`).join("<br>");
  const hb=$("#hb");if(hb)hb.onclick=()=>{if(S.hint<3)S.hint++;save();render()};
@@ -44,16 +44,16 @@ function chk(ok){const p=ST.levels[S.lv].pz;if(ok){Aud.sfx("clue");addClue(p.clu
  else{Aud.sfx("no");$("#msg").innerHTML=`<div class="fb">${p.no}</div>`}}
 function addClue(c){if(c&&!S.clues.includes(c))S.clues.push(c)}
 function pick(i){const o=ST.levels[S.lv].ch[i],e=o[2]||{};S.ch[S.lv]={i};Object.assign(S.f,e.f||{});for(const k in e.t||{})S.t[k]=(S.t[k]||0)+e.t[k];S.w+=e.w||0;addClue(e.c);if(e.c)Aud.sfx("clue");S.ph=2;
- if(S.lv==7){const a=S.f.acc,n=S.clues.length;S.end=a=="s"||n<3?"bury":a=="l"?"wrong":(n>=10?"true":"part")}
+ if(S.lv===ST.levels.length-1){const a=S.f.acc,n=S.clues.length;S.end=a==="true"&&n>=8?"true":a==="wrong"?"wrong":a==="bury"?"bury":"part"}
  save();render();if(e.c)app.insertAdjacentHTML("afterbegin",`<div class="clue">取得新線索：${ST.clues[e.c][0]}</div>`)}
-function ending(){const e=ST.endings[S.end||"bury"];$("#ttl").textContent="結局";$("#prog").textContent="8/8";$("#scene").className="bg8";art(8);Scene3.set(8,S.set);Scene3.end(S.end||"bury");Aud.level({true:9,part:10,wrong:11,bury:12}[S.end||"bury"]);
+function ending(){const e=ST.endings[S.end||"bury"];$("#ttl").textContent="結局";$("#prog").textContent=ST.levels.length+"/"+ST.levels.length;$("#scene").className="bg8";art(8);Scene3.set(8,S.set);Scene3.end(S.end||"bury");Aud.level({true:9,part:10,wrong:11,bury:12}[S.end||"bury"]);
  const miss=Object.keys(ST.clues).filter(c=>!S.clues.includes(c));
  el(`<h1>結局：${e[0]}</h1><div class="paper">${e[1]}</div><h2>你取得的線索（${S.clues.length}/11）</h2>${S.clues.map(c=>`<div>✔ ${ST.clues[c][0]}</div>`).join("")}<h2>遺漏的線索</h2>${miss.map(c=>`<div>？ ${ST.clues[c][0]}（${ST.clues[c][1]}）</div>`).join("")||"無，全部蒐集！"}<h2>選擇紀錄</h2>${S.ch.map((c,i)=>`<div>${ST.levels[i].t}：${ST.levels[i].ch[c.i][0]}</div>`).join("")}<h2>完整真相</h2><p>1962年青嶼港倉庫起火。經理周明德為省租金違規存放化學原料，消防設備又長期故障；火災後港務局要求以『守衛疏失』結案並封存資料，記者原稿被撤下。守衛林阿財其實曾示警。</p><button class="opt" id="rs">重新開始</button>`);
  $("#rs").onclick=()=>{if(!confirm("確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();home()}}
 function modal(h){$("#mb").innerHTML=h;$("#modal").hidden=false}
 $("#mx").onclick=()=>$("#modal").hidden=true;
 $("#bClue").onclick=()=>{let h="<h2>線索收藏冊</h2>";Object.keys(ST.clues).forEach(c=>h+=S.clues.includes(c)?`<div class="clue">✔ ${ST.clues[c][0]}<br><small>來源：${ST.clues[c][1]}</small></div>`:`<div>？？？（尚未取得）</div>`);
- h+="<h2>重讀已閱讀資料</h2>"+ST.levels.slice(0,Math.min(S.lv+1,8)).map((l,i)=>`<button class="opt" data-r="${i}">${l.t}</button>`).join("");modal(h);
+ h+="<h2>重讀已閱讀資料</h2>"+ST.levels.slice(0,Math.min(S.lv+1,ST.levels.length)).map((l,i)=>`<button class="opt" data-r="${i}">${l.t}</button>`).join("");modal(h);
  document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const l=ST.levels[+b.dataset.r];modal(`<h2>${l.t}</h2>${held(esc(l.txt))}`)})};
 $("#bSet").onclick=()=>{const s=S.set,ck=v=>v?"checked":"";modal(`<h2>設定</h2><label><input type="checkbox" id="m1" ${ck(s.m)}> 背景音樂</label> <input type="range" id="mv" min="0" max="1" step=".05" value="${s.mv}"><br><label><input type="checkbox" id="a1" ${ck(s.a)}> 環境音效</label> <input type="range" id="av" min="0" max="1" step=".05" value="${s.av}"><br><label><input type="checkbox" id="mu" ${ck(s.mute)}> 全部靜音</label><br><label><input type="checkbox" id="lq" ${ck(s.lq)}> 低畫質模式（舊裝置建議勾選）</label><br><label><input type="checkbox" id="cm" ${ck(s.calm)}> 減少動畫</label><br><br><button id="hm">回首頁</button>`);
  const up=()=>{s.m=+$("#m1").checked;s.mv=+$("#mv").value;s.a=+$("#a1").checked;s.av=+$("#av").value;s.mute=+$("#mu").checked;s.lq=+$("#lq").checked;s.calm=+$("#cm").checked;document.body.classList.toggle("calm",!!s.calm);Aud.apply();save()};
