@@ -1,10 +1,10 @@
 // 3D 場景（Three.js r128，MIT，由 cdnjs 載入；載入失敗時自動改用平面場景）。模型皆為程式生成。
 const Scene3=(()=>{
-const ASSET_ROOT=new URL('../assets/backgrounds/',document.querySelector('script[src*="scene3d.js"]').src).href;let R,sc,cam,cv,clk,A=[],K=[],pts,rain,cur=-1,want=-1,t0=0,invm=0,ray,mv,so={},ok=0,pend=null;
+const ASSET_ROOT=new URL('../assets/backgrounds/',document.querySelector('script[src*="scene3d.js"]').src).href;let R,sc,cam,cv,clk,A=[],pts,rain,cur=-1,want=-1,t0=0,so={},ok=0,pend=null;
 const M=(sh,s,p,col,o={})=>{const g=sh=='b'?new THREE.BoxGeometry(...s):sh=='c'?new THREE.CylinderGeometry(s[0],s[0],s[1],20):sh=='s'?new THREE.SphereGeometry(s[0],14,10):new THREE.PlaneGeometry(...s);
  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:col,roughness:.85,metalness:.1,emissive:o.e||0,emissiveIntensity:o.e?1:0,side:2}));
  m.position.set(...p);if(o.r)m.rotation.set(...o.r);m.userData.y0=p[1];m.userData.z0=p[2];sc.add(m);
- if(o.a)A.push([m,o.a,Math.random()*6,o.s||1]);if(o.c){m.userData.c=o.c;K.push(m)}return m};
+ if(o.a)A.push([m,o.a,Math.random()*6,o.s||1]);return m};
 const Lt=(col,i,x,y,z,a,p)=>{const l=new THREE.PointLight(col,i,24);l.position.set(x,y,z);l.userData.b=i;sc.add(l);if(a)A.push([l,a,p||0,1]);return l};
 const room=(w,f,b)=>{M('p',[40,30],[0,2,-8],b);M('p',[40,30],[0,-2,-2],f,{r:[-Math.PI/2,0,0]})};
 const PI=Math.PI,cab=(xs,col,c)=>xs.forEach((x,i)=>M('b',[1.8,7,1.2],[x,1.5,-5.5],col,{c:i==1?c:0}));
@@ -46,8 +46,8 @@ function soft(c0,c1){const c=document.createElement('canvas');c.width=c.height=1
 function plate(n){const tx=new THREE.TextureLoader().load(new URL('bg'+n+'.jpg',ASSET_ROOT).href);const m=new THREE.MeshBasicMaterial({map:tx,color:0xffffff});plt=new THREE.Mesh(new THREE.PlaneGeometry(27,15.2),m);plt.position.z=-9;
  plt.userData.tint=new THREE.Color(pend?TINT[pend]:0xffffff);plt.userData.fl=FL[n]||.05;sc.add(plt);A.push([plt,'plt',0,1]);
  if(!so.lq){const ft=soft('rgba(180,170,150,.35)','rgba(0,0,0,0)');[[-3,-4],[4,-5.5]].forEach(([x,z],i)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(16,7),new THREE.MeshBasicMaterial({map:ft,transparent:true,opacity:.5,depthWrite:false}));f.position.set(x,-.5,z);f.userData.x0=x;sc.add(f);A.push([f,'fog',i*2,1])})}
- const sp=soft('rgba(255,120,90,1)','rgba(255,120,90,0)');(HS[n]||[]).forEach(([u,v,t],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sp,transparent:true,depthWrite:false}));s.position.set((u-.5)*27,(.5-v)*15.2,-8.8);s.userData.c=t;sc.add(s);K.push(s);A.push([s,'pulse',i*2,1])})}
-function build(n){while(sc.children.length)sc.remove(sc.children[0]);A=[];K=[];pts=rain=null;if(n!=8)pend=null;
+ const sp=soft('rgba(255,190,125,1)','rgba(255,190,125,0)');(HS[n]||[]).forEach(([u,v,t],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sp,transparent:true,depthWrite:false}));s.position.set((u-.5)*27,(.5-v)*15.2,-8.8);sc.add(s);A.push([s,'pulse',i*2,1])})}
+function build(n){while(sc.children.length)sc.remove(sc.children[0]);A=[];pts=rain=null;if(n!=8)pend=null;
  sc.background=new THREE.Color(0x0b0907);sc.fog=new THREE.FogExp2(0x0b0907,so.lq?.1:.06);sc.add(new THREE.AmbientLight(0x6a5a4a,.8));plate(n);if(B[n])B[n]();
  if(!so.lq){pts=P(150,0,.05,0xe8dcc4,.5);if(n==1)rain=P(220,-7.5,.07,0x9ac0d8,.7)}
  t0=clk.getElapsedTime();if(n==8&&pend)end(pend)}
@@ -61,11 +61,10 @@ function loop(){requestAnimationFrame(loop);if(!R||document.hidden)return;const 
   if(pts)pts.rotation.y+=.0006;cam.position.set(Math.sin(t*.1)*.5,.4,6.5-Math.min(t*.05,1.2))}else cam.position.set(0,.6,5.5);
  cam.lookAt(0,0,-3);R.render(sc,cam)}
 function end(k){pend=k;if(plt)plt.userData.tint.set(TINT[k]||0xffffff)}
-function pick(e){if(!invm)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(K)[0];if(h&&api.hit)api.hit(h.object.userData.c)}
 function init(){sc=new THREE.Scene();cv=document.getElementById('gl');R=new THREE.WebGLRenderer({canvas:cv,antialias:!so.lq,alpha:false});R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setPixelRatio(so.lq?1:Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
- cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,60);ray=new THREE.Raycaster();mv=new THREE.Vector2();clk=new THREE.Clock();cv.addEventListener('click',pick);
+ cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,60);clk=new THREE.Clock();
  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});ok=1;loop()}
-const api={hit:null,ok:()=>ok,inv:v=>{invm=v},
+const api={
  set(n,o){so=o||so;want=n;if(!ok||n==cur)return;cur=n;cv.style.opacity=0;setTimeout(()=>{build(n);cv.style.opacity=1},350)},
  refresh(){if(!ok)return;R.setPixelRatio(so.lq?1:Math.min(devicePixelRatio,2));cur=-1;api.set(want)},end,
  load(o){so=o;const l=document.getElementById('load'),s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
