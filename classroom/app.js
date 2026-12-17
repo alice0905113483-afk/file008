@@ -9,7 +9,7 @@ const modal=html=>{$("#modal-content").innerHTML=html;$("#modal").hidden=false};
 const close=()=>$("#modal").hidden=true;
 $("#close-modal").onclick=close;
 function applyScene(n){document.body.classList.toggle("calm",!!state.settings.calm);$("#scene").className="bg"+n;Scene3.set(n,state.settings);$("#progress").textContent=state.lv<8?"FILE "+String(state.lv+1).padStart(2,"0")+" / 08":"CASE CLOSED"}
-function home(){document.body.classList.remove("inv");$("#investigate").textContent="調查場景";applyScene(0);root.innerHTML='<p class="kicker">THE QINGYU PORT ARCHIVE · 1962</p><h1>第八份檔案：<br>被抹去的真相</h1><div class="intro"><p class="intro-lead">「歷史並沒有消失，只是有人不希望你看見它。」</p><p>深夜，一封沒有寄件人的郵件送進檔案館。附件裡有七份彼此矛盾的紀錄，而第八份檔案仍是一片空白。</p><p>你將閱讀日記、新聞、證詞、機密公文與錄音，從不同立場的文字中找出被隱藏的真相。你的判斷，將決定這份檔案最後寫下什麼。</p><p class="meta">8 份檔案　／　閱讀推理　／　多重結局</p><p class="story-note">本遊戲人物、地點與事件皆為虛構，並非真實歷史史料。</p></div><button class="primary" id="start">開始調查</button>'+(state.lv||state.end?'<button id="resume" style="margin-left:10px">繼續上次進度</button>':'');
+function home(){applyScene(0);root.innerHTML='<p class="kicker">THE QINGYU PORT ARCHIVE · 1962</p><h1>第八份檔案：<br>被抹去的真相</h1><div class="intro"><p class="intro-lead">「歷史並沒有消失，只是有人不希望你看見它。」</p><p>深夜，一封沒有寄件人的郵件送進檔案館。附件裡有七份彼此矛盾的紀錄，而第八份檔案仍是一片空白。</p><p>你將閱讀日記、新聞、證詞、機密公文與錄音，從不同立場的文字中找出被隱藏的真相。你的判斷，將決定這份檔案最後寫下什麼。</p><p class="meta">8 份檔案　／　閱讀推理　／　多重結局</p><p class="story-note">本遊戲人物、地點與事件皆為虛構，並非真實歷史史料。</p></div><button class="primary" id="start">開始調查</button>'+(state.lv||state.end?'<button id="resume" style="margin-left:10px">繼續上次進度</button>':'');
 $("#start").onclick=()=>{if((state.lv||state.end)&&!confirm("重新開始會清除這次遊戲進度，確定嗎？"))return;const settings=state.settings;state=fresh();state.settings=settings;save();Aud.init(state.settings);showLevel()};
 const r=$("#resume");if(r)r.onclick=()=>{Aud.init(state.settings);state.end?ending():showLevel()};
 }
@@ -35,8 +35,6 @@ function settings(){const s=state.settings;modal('<p class="kicker">PREFERENCES<
 const sync=()=>{s.m=+$("#music").checked;s.mv=+$("#music-vol").value;s.a=+$("#ambience").checked;s.av=+$("#ambience-vol").value;s.mute=+$("#mute").checked;s.lq=+$("#low").checked;s.calm=+$("#calm").checked;document.body.classList.toggle("calm",!!s.calm);Aud.apply();save()};
 ["music","music-vol","ambience","ambience-vol","mute","calm"].forEach(id=>$("#"+id).onchange=sync);$("#low").onchange=()=>{sync();Scene3.refresh()}}
 $("#cluebook").onclick=cluebook;$("#settings").onclick=settings;
-$("#investigate").onclick=()=>{if(!Scene3.ok()){modal('<h1 id="modal-title">場景尚未載入</h1><p>3D 場景目前無法使用，你仍可繼續閱讀與解謎。</p>');return}const on=document.body.classList.toggle("inv");Scene3.inv(on);$("#investigate").textContent=on?"返回閱讀":"調查場景"};
-Scene3.hit=t=>{Aud.sfx("page");modal('<p class="kicker">FOUND EVIDENCE</p><h1 id="modal-title">場景線索</h1><div class="paper">'+esc(t)+'</div>')};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button"))Aud.sfx("click")});
 Scene3.load(state.settings);home();
 })();
