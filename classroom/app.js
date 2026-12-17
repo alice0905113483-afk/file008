@@ -15,6 +15,7 @@ const r=$("#resume");if(r)r.onclick=()=>{Aud.init(state.settings);state.end?endi
 }
 function showLevel(){if(state.end||state.lv>=8)return ending();const L=ST.levels[state.lv];applyScene(L.bg);Aud.level(L.bg);
 let h='<p class="kicker">ARCHIVE RECORD　／　'+String(state.lv+1).padStart(2,"0")+' — 08</p><h1>'+esc(L.t)+'</h1>'+card(L.txt+(L.ex?L.ex(state):""));
+if(state.phase===0&&!L.pz)state.phase=1;
 if(state.phase===0&&L.pz){h+='<section class="task"><h2>檔案判讀任務</h2><p>'+esc(L.pz.q)+'</p><div id="question"></div><div id="wrong"></div><button id="hint">查看提示（'+state.hint+'/3）</button><div id="hints"></div></section>'}
 if(state.phase===1){h+='<h2>你打算怎麼做？</h2>'+L.ch.map((o,i)=>'<button class="choice" data-choice="'+i+'"><span class="num">0'+(i+1)+'</span><span class="choice-text">'+esc(o[0])+'</span></button>').join("")}
 if(state.phase===2){const o=L.ch[state.choices[state.lv].i];h+='<div class="feedback">'+esc(o[1])+'</div><button class="primary" id="next">'+(state.lv===7?"整理最終檔案":"閱讀下一份檔案")+'</button>'}
