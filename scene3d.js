@@ -56,8 +56,11 @@ function an(m,a,p,s,t){const u=m.userData;if(a=='plt'){m.material.color.copy(u.t
  else if(a=='bob')m.position.y=u.y0+Math.sin(t*s+p)*.15;else if(a=='slide')m.position.z=u.z0+(Math.sin(t*s+p)+1)*.3;
  else if(a=='wave')m.scale.y=.3+Math.abs(Math.sin(t*5+p*3))*1.5;else if(a=='pop')m.scale.setScalar(.001+Math.min(1,Math.max(0,(t-s)/1)))}
 function loop(){requestAnimationFrame(loop);if(!R||document.hidden)return;const t=clk.getElapsedTime()-t0;
- if(!so.calm){A.forEach(([m,a,p,s])=>an(m,a,p,s,t));if(rain){const q=rain.geometry.attributes.position;for(let i=0;i<q.count;i++){let y=q.getY(i)-.1;if(y<-2)y=6;q.setY(i,y)}q.needsUpdate=true}
-  if(pts)pts.rotation.y+=.0006;cam.position.set(Math.sin(t*.1)*.5,.4,6.5-Math.min(t*.05,1.2))}else cam.position.set(0,.6,5.5);
+ if(!so.calm){
+  A.forEach(([m,a,p,s])=>{if(a==="plt"||a==="pulse"||a==="fog")an(m,a,p,s,t)});
+  if(rain){const q=rain.geometry.attributes.position;for(let i=0;i<q.count;i++){let y=q.getY(i)-.045;if(y<-2)y=6;q.setY(i,y)}q.needsUpdate=true}
+  cam.position.set(Math.sin(t*.035)*.08,.35+Math.sin(t*.08)*.025,5.8);
+ }else cam.position.set(0,.35,5.8);
  cam.lookAt(0,0,-3);R.render(sc,cam)}
 function end(k){pend=k;if(plt)plt.userData.tint.set(TINT[k]||0xffffff)}
 function pick(e){if(!invm)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(K)[0];if(h&&api.hit)api.hit(h.object.userData.c)}
