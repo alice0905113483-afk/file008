@@ -5,11 +5,12 @@
 <link rel="stylesheet" href="style.css"></head>
 <body>
 <div id="scene" class="bg0"><i class="dust"></i><i class="dust d2"></i><i class="dust d3"></i></div>
+<canvas id="gl"></canvas><div id="load">場景載入中…</div>
 <header id="bar">
  <span id="ttl"></span><span id="prog"></span>
- <span class="tools"><button id="bClue">線索冊</button><button id="bSet">設定</button></span>
+ <span class="tools"><button id="bInv">調查場景</button><button id="bClue">線索冊</button><button id="bSet">設定</button></span>
 </header>
 <main id="app"></main>
 <div id="modal" hidden><div class="box"><button id="mx" aria-label="關閉">✕</button><div id="mb"></div></div></div>
-<script src="data/story.js"></script><script src="script.js"></script>
+<script src="data/story.js"></script><script src="audio.js"></script><script src="scene3d.js"></script><script src="script.js"></script>
 </body></html>
