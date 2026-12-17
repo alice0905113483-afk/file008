@@ -1,4 +1,4 @@
-const KEY="file008v2",$=s=>document.querySelector(s),app=$("#app");
+const KEY="file008v3",$=s=>document.querySelector(s),app=$("#app");
 const D={lv:0,ph:0,hint:0,ch:[],clues:[],t:{a:0,j:0,r:0},f:{},w:0,set:{calm:0,snd:0,vol:.6},end:null};
 let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=JSON.parse(JSON.stringify(D))}
 S.set=Object.assign({calm:0,lq:innerWidth<700?1:0,m:1,mv:.5,a:1,av:.5,mute:0},S.set);
@@ -25,9 +25,9 @@ const HAND='';
 const held=h=>`<div class="held"><div class="paper">${h}</div></div>`;
 document.addEventListener("mousemove",e=>{const h=document.querySelector(".held");if(!h||S.set.calm)return;h.style.setProperty("--ry",((e.clientX/innerWidth-.5)*14).toFixed(1)+"deg");h.style.setProperty("--rx",(4-(e.clientY/innerHeight-.5)*10).toFixed(1)+"deg")});
 document.addEventListener("touchmove",e=>{const h=document.querySelector(".held"),t=e.touches[0];if(!h||S.set.calm||!t)return;h.style.setProperty("--ry",((t.clientX/innerWidth-.5)*14).toFixed(1)+"deg")},{passive:true});
-function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg0";art(0);Scene3.set(0,S.set);$("#ttl").textContent="第七分鐘的空白";$("#prog").textContent="";
- el(`<h1>第七分鐘的空白 <small>12關校園懸疑</small></h1><section class="coop-panel" id="coopPanel"><h2>雙人合作調查</h2><p>玩家 A、B 會拿到不同線索。每一關都要各自答對推理題，再討論並選出相同的故事決策。</p><div class="coop-row"><button id="createRoom">建立房間</button><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="輸入六位數房間代碼"><button id="joinRoom">加入房間</button></div><p id="roomCodeDisplay" hidden></p><p id="connectMsg">建立房間後，把代碼傳給另一位玩家。</p><p><button id="configBtn" type="button">連線設定</button></p><div id="configHelp" hidden><p>雙人跨裝置連線需要 Firebase。請建立 Firebase 專案與 Web App、啟用匿名登入及 Realtime Database，將 Firebase Web App 設定貼入 multiplayer.js 的 FIREBASE_CONFIG，再設定資料庫規則。</p></div></section><p class="story">畢業典禮前三天，校園廣播突然播放一段神祕訊息：「如果你還記得第七分鐘，請到舊音樂教室。」監視器剛好缺少七分鐘，畢業典禮的節目也有一段被刪除。你必須從借閱紀錄、錄音、舊校刊與同學證詞中，找出被抹去的名字。</p>
- <p>操作：共12關：閱讀資料→完成推理任務→做出選擇。點右上「線索冊」可重讀資料。<br><small>※ 本遊戲人物、學校與事件皆為虛構。</small></p>
+function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg0";art(0);Scene3.set(0,S.set);$("#ttl").textContent="最後一個離開的人";$("#prog").textContent="";
+ el(`<h1>最後一個離開的人 <small>12關校園命案推理</small></h1><section class="coop-panel" id="coopPanel"><h2>雙人合作調查</h2><p>玩家 A、B 會拿到不同線索。每一關都要各自答對推理題，再討論並選出相同的故事決策。</p><div class="coop-row"><button id="createRoom">建立房間</button><input id="roomInput" inputmode="numeric" maxlength="6" placeholder="輸入六位數房間代碼"><button id="joinRoom">加入房間</button></div><p id="roomCodeDisplay" hidden></p><p id="connectMsg">建立房間後，把代碼傳給另一位玩家。</p><p><button id="configBtn" type="button">連線設定</button></p><div id="configHelp" hidden><p>雙人跨裝置連線需要 Firebase。請建立 Firebase 專案與 Web App、啟用匿名登入及 Realtime Database，將 Firebase Web App 設定貼入 multiplayer.js 的 FIREBASE_CONFIG，再設定資料庫規則。</p></div></section><p class="story">畢業典禮前一晚，高三學生沈以安被發現死在舊音樂教室。五名曾出入校園的人，都聲稱自己不是最後一個離開的人。門禁紀錄遭刪除、錄音遭剪接、原始帳冊失蹤。你和另一位調查者必須交換各自掌握的證據，拼出真正的時間線，找出兇手。</p>
+ <p>操作：共12關：閱讀卷宗→完成推理任務→與隊友交換線索→做出調查決策。點右上「線索冊」可重讀證據。<br><small>※ 本遊戲人物、學校與事件皆為虛構。</small></p>
  <p><small>🔊 按下開始或繼續後會啟用音效與 3D 場景，可在「設定」調整或靜音；也可在關卡中按「調查場景」點擊場景物件找補充線索。</small></p><button class="opt" id="go">開始遊戲</button>${S.lv||S.end?'<button class="opt" id="cont">繼續遊戲</button>':""}`);
  $("#go").onclick=()=>{Aud.init(S.set);if(S.lv&&!confirm("將清除目前進度，確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();render()};
  const c=$("#cont");if(c)c.onclick=()=>{Aud.init(S.set);render()}}
