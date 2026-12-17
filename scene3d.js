@@ -47,7 +47,7 @@ function plate(n){const tx=new THREE.TextureLoader().load('assets/backgrounds/bg
  if(!so.lq){const ft=soft('rgba(180,170,150,.35)','rgba(0,0,0,0)');[[-3,-4],[4,-5.5]].forEach(([x,z],i)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(16,7),new THREE.MeshBasicMaterial({map:ft,transparent:true,opacity:.5,depthWrite:false}));f.position.set(x,-.5,z);f.userData.x0=x;sc.add(f);A.push([f,'fog',i*2,1])})}
  const sp=soft('rgba(255,120,90,1)','rgba(255,120,90,0)');(HS[n]||[]).forEach(([u,v,t],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sp,transparent:true,depthWrite:false}));s.position.set((u-.5)*27,(.5-v)*15.2,-8.8);s.userData.c=t;sc.add(s);K.push(s);A.push([s,'pulse',i*2,1])})}
 function build(n){while(sc.children.length)sc.remove(sc.children[0]);A=[];K=[];pts=rain=null;if(n!=8)pend=null;
- sc.background=new THREE.Color(0x0b0907);sc.fog=new THREE.FogExp2(0x0b0907,so.lq?.1:.06);sc.add(new THREE.AmbientLight(0x6a5a4a,.8));plate(n);
+ sc.background=new THREE.Color(0x0b0907);sc.fog=new THREE.FogExp2(0x0b0907,so.lq?.1:.06);sc.add(new THREE.AmbientLight(0x6a5a4a,.8));plate(n);if(B[n])B[n]();
  if(!so.lq){pts=P(150,0,.05,0xe8dcc4,.5);if(n==1)rain=P(220,-7.5,.07,0x9ac0d8,.7)}
  t0=clk.getElapsedTime();if(n==8&&pend)end(pend)}
 function an(m,a,p,s,t){const u=m.userData;if(a=='plt'){m.material.color.copy(u.tint).multiplyScalar(1-u.fl*(.5+.5*Math.sin(t*2.3)*Math.random()));return}if(a=='pulse'){m.scale.setScalar(.8+.3*Math.sin(t*3+p));return}if(a=='fog'){m.position.x=u.x0+Math.sin(t*.15+p)*2.5;return}if(a=='spin')m.rotateY(.03*s);else if(a=='blink')m.material.emissiveIntensity=m.isLight?0:.3+.7*Math.abs(Math.sin(t*3*s+p));
@@ -61,7 +61,7 @@ function loop(){requestAnimationFrame(loop);if(!R||document.hidden)return;const 
  cam.lookAt(0,0,-3);R.render(sc,cam)}
 function end(k){pend=k;if(plt)plt.userData.tint.set(TINT[k]||0xffffff)}
 function pick(e){if(!invm)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,cam);const h=ray.intersectObjects(K)[0];if(h&&api.hit)api.hit(h.object.userData.c)}
-function init(){sc=new THREE.Scene();cv=document.getElementById('gl');R=new THREE.WebGLRenderer({canvas:cv,antialias:!so.lq});R.setPixelRatio(so.lq?1:Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
+function init(){sc=new THREE.Scene();cv=document.getElementById('gl');R=new THREE.WebGLRenderer({canvas:cv,antialias:!so.lq,alpha:false});R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.setPixelRatio(so.lq?1:Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
  cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,60);ray=new THREE.Raycaster();mv=new THREE.Vector2();clk=new THREE.Clock();cv.addEventListener('click',pick);
  addEventListener('resize',()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});ok=1;loop()}
 const api={hit:null,ok:()=>ok,inv:v=>{invm=v},
