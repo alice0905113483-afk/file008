@@ -43,7 +43,23 @@ const HS={1:[[.5,.6,'螢幕角落顯示：收件匣第008封，寄件地點標�
 7:[[.5,.6,'磁帶側標籤寫著：3月20日，僅此一份。']],8:[[.5,.6,'第八份檔案的封面沒有署名，只寫著：由你完成。']]};
 const FL=[.04,.14,.1,.08,.06,.07,.05,.12,.05],TINT={true:0xffe6a8,wrong:0xff7a7a,bury:0x555555,part:0xffffff};let plt;
 function soft(c0,c1){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,c0);r.addColorStop(1,c1);g.fillStyle=r;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
-function plate(n){const tx=new THREE.TextureLoader().load(new URL('bg'+n+'.jpg',ASSET_ROOT).href);const m=new THREE.MeshBasicMaterial({map:tx,color:0xffffff});plt=new THREE.Mesh(new THREE.PlaneGeometry(27,15.2),m);plt.position.z=-9;
+function fallbackTexture(n){
+ const c=document.createElement('canvas');c.width=1280;c.height=720;const x=c.getContext('2d');
+ const palettes=[['#765238','#17100b'],['#5c4934','#111018'],['#493326','#120d0a'],['#55483a','#11100e'],['#493b2d','#100c0b'],['#51452b','#100e08'],['#344154','#0a0e17'],['#302e4c','#090a12'],['#604052','#100b12']];
+ const p=palettes[n]||palettes[0],g=x.createLinearGradient(0,0,0,720);g.addColorStop(0,p[0]);g.addColorStop(.58,p[1]);g.addColorStop(1,'#050403');x.fillStyle=g;x.fillRect(0,0,1280,720);
+ const glow=x.createRadialGradient(640,220,15,640,260,620);glow.addColorStop(0,'rgba(255,205,135,.32)');glow.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=glow;x.fillRect(0,0,1280,720);
+ x.fillStyle='rgba(8,6,5,.48)';for(let i=0;i<8;i++){x.fillRect(55+i*165,95,92,390);x.fillStyle='rgba(190,145,90,.13)';x.fillRect(65+i*165,110,72,4);x.fillStyle='rgba(8,6,5,.48)';}
+ x.strokeStyle='rgba(220,190,145,.16)';x.lineWidth=3;for(let y=520;y<720;y+=34){x.beginPath();x.moveTo(0,y);x.lineTo(1280,y);x.stroke()}
+ x.fillStyle='rgba(5,4,3,.72)';
+ if(n===1||n===2||n===5||n===8){x.fillRect(160,510,960,32);x.fillRect(210,542,35,150);x.fillRect(1035,542,35,150);for(let i=0;i<7;i++){x.fillStyle='rgba(210,174,119,.16)';x.fillRect(245+i*112,465-(i%3)*18,82,42+(i%3)*18);x.fillStyle='rgba(5,4,3,.72)';}}
+ if(n===3){x.fillRect(180,380,340,170);x.fillRect(700,440,390,110);x.fillStyle='rgba(170,55,38,.32)';x.fillRect(230,420,220,8)}
+ if(n===4){x.fillRect(230,470,820,65);x.fillRect(280,535,38,145);x.fillRect(980,535,38,145)}
+ if(n===6){x.fillStyle='rgba(120,155,205,.22)';x.fillRect(820,90,280,360);x.strokeStyle='rgba(190,210,235,.35)';x.lineWidth=8;x.strokeRect(820,90,280,360);for(let i=0;i<18;i++){x.strokeStyle='rgba(180,205,230,.18)';x.beginPath();x.moveTo(820+i*17,90);x.lineTo(760+i*19,470);x.stroke()}}
+ if(n===7){x.fillRect(320,450,640,95);x.fillStyle='rgba(180,165,145,.3)';x.fillRect(420,465,440,12);x.fillStyle='rgba(180,35,35,.5)';x.fillRect(910,470,18,18)}
+ const vignette=x.createRadialGradient(640,350,180,640,350,720);vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=vignette;x.fillRect(0,0,1280,720);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t
+}
+function plate(n){const url=new URL('bg'+n+'.jpg',ASSET_ROOT).href;const m=new THREE.MeshBasicMaterial({color:0xffffff});plt=new THREE.Mesh(new THREE.PlaneGeometry(27,15.2),m);const plane=plt;new THREE.TextureLoader().load(url,tx=>{plane.material.map=tx;plane.material.needsUpdate=true},undefined,()=>{plane.material.map=fallbackTexture(n);plane.material.needsUpdate=true});plt.position.z=-9;
  plt.userData.tint=new THREE.Color(pend?TINT[pend]:0xffffff);plt.userData.fl=FL[n]||.05;sc.add(plt);A.push([plt,'plt',0,1]);
  if(!so.lq){const ft=soft('rgba(180,170,150,.35)','rgba(0,0,0,0)');[[-3,-4],[4,-5.5]].forEach(([x,z],i)=>{const f=new THREE.Mesh(new THREE.PlaneGeometry(16,7),new THREE.MeshBasicMaterial({map:ft,transparent:true,opacity:.5,depthWrite:false}));f.position.set(x,-.5,z);f.userData.x0=x;sc.add(f);A.push([f,'fog',i*2,1])})}
  const sp=soft('rgba(255,190,125,1)','rgba(255,190,125,0)');(HS[n]||[]).forEach(([u,v,t],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sp,transparent:true,depthWrite:false}));s.position.set((u-.5)*27,(.5-v)*15.2,-8.8);sc.add(s);A.push([s,'pulse',i*2,1])})}
