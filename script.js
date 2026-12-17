@@ -1,4 +1,4 @@
-const KEY="file008v1",$=s=>document.querySelector(s),app=$("#app");
+const KEY="file008v2",$=s=>document.querySelector(s),app=$("#app");
 const D={lv:0,ph:0,hint:0,ch:[],clues:[],t:{a:0,j:0,r:0},f:{},w:0,set:{calm:0,snd:0,vol:.6},end:null};
 let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=JSON.parse(JSON.stringify(D))}
 S.set=Object.assign({calm:0,lq:innerWidth<700?1:0,m:1,mv:.5,a:1,av:.5,mute:0},S.set);
@@ -19,11 +19,11 @@ const HAND='<svg class="hand" viewBox="0 0 300 130" aria-hidden="true"><defs><li
 const held=h=>`<div class="held"><div class="paper">${h}</div>${HAND}</div>`;
 document.addEventListener("mousemove",e=>{const h=document.querySelector(".held");if(!h||S.set.calm)return;h.style.setProperty("--ry",((e.clientX/innerWidth-.5)*14).toFixed(1)+"deg");h.style.setProperty("--rx",(4-(e.clientY/innerHeight-.5)*10).toFixed(1)+"deg")});
 document.addEventListener("touchmove",e=>{const h=document.querySelector(".held"),t=e.touches[0];if(!h||S.set.calm||!t)return;h.style.setProperty("--ry",((t.clientX/innerWidth-.5)*14).toFixed(1)+"deg")},{passive:true});
-function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg0";art(0);Scene3.set(0,S.set);$("#ttl").textContent="第八份檔案";$("#prog").textContent="";
- el(`<h1>第八份檔案：被抹去的真相 <small>v3</small></h1><p class="story">深夜，一封沒有寄件人的郵件：「歷史並沒有消失，只是有人不希望你看見它。」附件是編號008的機密檔案。你必須閱讀八份檔案，找出被抹去的真相。你的每個選擇都會影響後續劇情與結局。</p>
- <p>操作：閱讀文本→完成推理任務（可用分階段提示）→做出選擇。點右上「線索冊」可重讀資料。<br><small>※ 本遊戲人物、事件、文件皆為虛構（青嶼港為虛構地點）。</small></p>
+function home(){document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg0";art(0);Scene3.set(0,S.set);$("#ttl").textContent="第七分鐘的空白";$("#prog").textContent="";
+ el(`<h1>第七分鐘的空白 <small>12關校園懸疑</small></h1><p class="story">畢業典禮前三天，校園廣播突然播放一段神祕訊息：「如果你還記得第七分鐘，請到舊音樂教室。」監視器剛好缺少七分鐘，畢業典禮的節目也有一段被刪除。你必須從借閱紀錄、錄音、舊校刊與同學證詞中，找出被抹去的名字。</p>
+ <p>操作：共12關：閱讀資料→完成推理任務→做出選擇。點右上「線索冊」可重讀資料。<br><small>※ 本遊戲人物、學校與事件皆為虛構。</small></p>
  <p><small>🔊 按下開始或繼續後會啟用音效與 3D 場景，可在「設定」調整或靜音；也可在關卡中按「調查場景」點擊場景物件找補充線索。</small></p><button class="opt" id="go">開始遊戲</button>${S.lv||S.end?'<button class="opt" id="cont">繼續遊戲</button>':""}`);
- $("#go").onclick=()=>{Aud.init(S.set);if(S.lv&&!confirm("將清除舊進度，確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();render()};
+ $("#go").onclick=()=>{Aud.init(S.set);if(S.lv&&!confirm("將清除目前進度，確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();render()};
  const c=$("#cont");if(c)c.onclick=()=>{Aud.init(S.set);render()}}
 function render(){if(S.end||S.lv>=ST.levels.length)return ending();const L=ST.levels[S.lv];
  document.body.classList.toggle("calm",!!S.set.calm);$("#scene").className="bg"+L.bg;art(L.bg);Scene3.set(L.bg,S.set);Aud.level(L.bg);$("#ttl").textContent=L.t;$("#prog").textContent=(S.lv+1)+"/"+ST.levels.length;
