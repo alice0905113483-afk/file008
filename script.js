@@ -48,7 +48,7 @@ function pick(i){const o=ST.levels[S.lv].ch[i],e=o[2]||{};S.ch[S.lv]={i};Object.
  save();render();if(e.c)app.insertAdjacentHTML("afterbegin",`<div class="clue">取得新線索：${ST.clues[e.c][0]}</div>`)}
 function ending(){const e=ST.endings[S.end||"bury"];$("#ttl").textContent="結局";$("#prog").textContent=ST.levels.length+"/"+ST.levels.length;$("#scene").className="bg8";art(8);Scene3.set(8,S.set);Scene3.end(S.end||"bury");Aud.level({true:9,part:10,wrong:11,bury:12}[S.end||"bury"]);
  const miss=Object.keys(ST.clues).filter(c=>!S.clues.includes(c));
- el(`<h1>結局：${e[0]}</h1><div class="paper">${e[1]}</div><h2>你取得的線索（${S.clues.length}/11）</h2>${S.clues.map(c=>`<div>✔ ${ST.clues[c][0]}</div>`).join("")}<h2>遺漏的線索</h2>${miss.map(c=>`<div>？ ${ST.clues[c][0]}（${ST.clues[c][1]}）</div>`).join("")||"無，全部蒐集！"}<h2>選擇紀錄</h2>${S.ch.map((c,i)=>`<div>${ST.levels[i].t}：${ST.levels[i].ch[c.i][0]}</div>`).join("")}<h2>完整真相</h2><p>1962年青嶼港倉庫起火。經理周明德為省租金違規存放化學原料，消防設備又長期故障；火災後港務局要求以『守衛疏失』結案並封存資料，記者原稿被撤下。守衛林阿財其實曾示警。</p><button class="opt" id="rs">重新開始</button>`);
+ el(`<h1>結局：${e[0]}</h1><div class="paper">${e[1]}</div><h2>你取得的線索（${S.clues.length}/11）</h2>${S.clues.map(c=>`<div>✔ ${ST.clues[c][0]}</div>`).join("")}<h2>遺漏的線索</h2>${miss.map(c=>`<div>？ ${ST.clues[c][0]}（${ST.clues[c][1]}）</div>`).join("")||"無，全部蒐集！"}<h2>選擇紀錄</h2>${S.ch.map((c,i)=>`<div>${ST.levels[i].t}：${ST.levels[i].ch[c.i][0]}</div>`).join("")}<h2>完整真相</h2><p>${esc(ST.truth)}</p><button class="opt" id="rs">重新開始</button>`);
  $("#rs").onclick=()=>{if(!confirm("確定重新開始？"))return;const c=S.set;S=JSON.parse(JSON.stringify(D));S.set=c;save();home()}}
 function modal(h){$("#mb").innerHTML=h;$("#modal").hidden=false}
 $("#mx").onclick=()=>$("#modal").hidden=true;
