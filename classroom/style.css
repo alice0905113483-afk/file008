@@ -44,3 +44,10 @@ h2{font-size:18px;font-weight:500;color:#d6a47c;letter-spacing:.1em;margin:28px 
 .ending-mark{display:inline-block;padding:5px 10px;border:1px solid #a16d4d;color:#d7a17a;font:10px sans-serif;letter-spacing:.18em;margin-bottom:15px}
 @media(max-width:680px){.topbar{align-items:flex-start;flex-direction:column;gap:10px}.top-actions{width:100%;gap:6px}.top-actions button{flex:1;padding:7px 5px;font-size:12px}.progress{margin-right:auto}#app{width:calc(100% - 18px);margin:12px auto 55px;padding:20px 14px}.paper{font-size:15px;line-height:1.9}.brand-mark{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Scene investigation mode */
+body.inv #app{display:none}
+body.inv #gl{z-index:2;cursor:crosshair;opacity:1!important}
+body.inv #scene{display:none}
+body.inv .topbar{z-index:5}
+body.inv #investigate{background:#6b3928;border-color:#d19a70}
