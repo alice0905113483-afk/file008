@@ -89,3 +89,8 @@ body.inv #app{display:none}body.inv #gl{z-index:3;cursor:pointer}body.inv #bInv{
 
 #roomLabel,#playerLabel{font-size:13px;color:#d7b77a;margin:0 6px}
 @media(max-width:700px){#roomLabel,#playerLabel{display:block;font-size:11px}}
+
+/* emergency removal: legacy hand asset */
+.hand, img.hand, svg.hand, .held .hand { display:none !important; visibility:hidden !important; opacity:0 !important; width:0 !important; height:0 !important; }
+.held { margin:18px 0 22px !important; perspective:none !important; transform:none !important; }
+.held .paper { padding-bottom:22px !important; transform:none !important; }
