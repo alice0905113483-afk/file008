@@ -86,3 +86,6 @@ body.inv #app{display:none}body.inv #gl{z-index:3;cursor:pointer}body.inv #bInv{
 .mp-clue{margin:18px 0;padding:16px;border-left:4px solid #c9a76e;background:#2a2118;color:#f0dfc2}
 .mp-clue p{margin:6px 0 0}
 .mp-wait{color:#e5c58d}
+
+#roomLabel,#playerLabel{font-size:13px;color:#d7b77a;margin:0 6px}
+@media(max-width:700px){#roomLabel,#playerLabel{display:block;font-size:11px}}
