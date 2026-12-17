@@ -66,7 +66,7 @@ async function joinRoom(){
 }
 function activate(){
  window.MP.active=true;window.MP.role=role;window.MP.roomCode=roomCode;
- $("roomLabel").textContent="房間 "+roomCode;$("playerLabel").textContent="你是玩家 "+role;
+ const rl=$("roomLabel"),pl=$("playerLabel");if(rl)rl.textContent="房間 "+roomCode;if(pl)pl.textContent="你是玩家 "+role;
  window.__gameStage=0;window.__lastMismatch=0;
  const panel=$("coopPanel");if(panel)panel.hidden=true;
  window.__showCoopGame();listen();
