@@ -94,3 +94,34 @@ body.inv #app{display:none}body.inv #gl{z-index:3;cursor:pointer}body.inv #bInv{
 .hand, img.hand, svg.hand, .held .hand { display:none !important; visibility:hidden !important; opacity:0 !important; width:0 !important; height:0 !important; }
 .held { margin:18px 0 22px !important; perspective:none !important; transform:none !important; }
 .held .paper { padding-bottom:22px !important; transform:none !important; }
+
+
+/* v6：冷色調校園懸疑電影風 */
+:root{--ink:#dce6ed;--muted:#9eafbd;--line:#536a7c;--accent:#9fc4d8;--panel:#101b27}
+body{background:#07111b;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;letter-spacing:.15px}
+#scene{background-color:#07111b!important;filter:saturate(.62) brightness(.72) contrast(1.12)}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,12,21,.22),rgba(4,12,21,.5)),radial-gradient(ellipse at 50% 42%,transparent 28%,rgba(2,8,15,.68) 100%);z-index:1}
+#gl{filter:saturate(.62) brightness(.72) contrast(1.12)}
+#bar{background:rgba(5,13,22,.88);backdrop-filter:blur(12px);border-bottom:1px solid #526b7d;color:#e4edf3}
+#ttl{letter-spacing:2px;color:#e6eef4}
+#prog{color:#a9cde0}
+button{background:#172b3a;color:#e4edf3;border:1px solid #607d91;border-radius:4px;transition:background .2s,border-color .2s}
+button:hover,button:focus-visible{background:#28465a;border-color:#b4d3e2;outline:1px solid #b4d3e2}
+#app{max-width:900px}
+h1,h2{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:650;letter-spacing:1px;color:#e8f0f5}
+h1{font-size:clamp(28px,4vw,42px);text-shadow:0 4px 24px #000}
+.story{border-left:2px solid #8fb5ca;color:#c5d3dd;background:linear-gradient(90deg,rgba(14,31,45,.78),rgba(14,31,45,.12));padding:14px 18px}
+.paper{background:#dce3e6;color:#202c34;border:1px solid #aab9c2;border-radius:3px;box-shadow:0 14px 40px #0009,0 0 0 5px #101b2780;padding:22px 26px}
+.paper:before{content:"CASE FILE / EVIDENCE";display:block;font:600 10px/1.4 "Arial",sans-serif;letter-spacing:2px;color:#647b89;border-bottom:1px solid #aab9c2;padding-bottom:8px;margin-bottom:12px}
+.fb{background:rgba(12,24,35,.94);border:1px solid #637f92;color:#dce6ed}
+.coop-panel{background:rgba(8,20,31,.9);border:1px solid #526b7d;border-radius:5px;box-shadow:0 18px 50px #0008;backdrop-filter:blur(8px)}
+.coop-panel h2{color:#c4dce9}
+.coop-row input,input[type=text]{background:#08131e;color:#e4edf3;border:1px solid #536f82;border-radius:3px}
+#connectMsg,.hint{color:#b5ccda}
+#roomCodeDisplay{color:#d2e8f4}
+#modal{background:rgba(2,8,14,.82);backdrop-filter:blur(7px)}
+.box{background:#101c28;border:1px solid #60798b;color:#dce6ed;box-shadow:0 20px 70px #000b}
+.clue{color:#b9d7e7}
+#load{color:#a9bdca}
+.dust{background:#c5dce8;opacity:.22}
+@media(max-width:600px){.paper{padding:17px}.story{padding:11px 13px}}
